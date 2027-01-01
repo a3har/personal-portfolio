@@ -1,4 +1,12 @@
 module.exports = {
+  env: {
+    // Empty photo slots in the timeline show while working on the site and on
+    // Vercel previews, never on the live site.
+    SHOW_PHOTO_PLACEHOLDERS: String(
+      process.env.NODE_ENV === "development" ||
+        process.env.VERCEL_ENV === "preview"
+    ),
+  },
   images: {
     domains: [
       "i.scdn.co", // Spotify Album Art
