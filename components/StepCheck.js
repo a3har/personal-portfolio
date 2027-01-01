@@ -43,7 +43,7 @@ export default function StepCheck({ title }) {
           />
         </svg>
       </div>
-      <span class="content-center">{title}</span>
+      <span className="content-center">{title}</span>
     </div>
   );
 }

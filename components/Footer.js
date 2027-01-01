@@ -21,21 +21,29 @@ export default function Footer() {
       <hr className="w-full mb-8 border-gray-200 border-1 dark:border-gray-800" />
       <div className="grid w-full max-w-2xl grid-cols-1 gap-4 pb-16 sm:grid-cols-3">
         <div className="flex flex-col space-y-4">
-          <Link href="/">
-            <a className="text-gray-500 transition hover:text-gray-600">Home</a>
+          <Link
+            href="/"
+            className="text-gray-500 transition hover:text-gray-600"
+          >
+            Home
           </Link>
-          <Link href="/blog">
-            <a className="text-gray-500 transition hover:text-gray-600">Blog</a>
+          <Link
+            href="/blog"
+            className="text-gray-500 transition hover:text-gray-600"
+          >
+            Blog
           </Link>
-          <Link href="/dashboard">
-            <a className="text-gray-500 transition hover:text-gray-600">
-              Dashboard
-            </a>
+          <Link
+            href="/dashboard"
+            className="text-gray-500 transition hover:text-gray-600"
+          >
+            Dashboard
           </Link>
-          <Link href="/projects">
-            <a className="text-gray-500 transition hover:text-gray-600">
-              Projects
-            </a>
+          <Link
+            href="/projects"
+            className="text-gray-500 transition hover:text-gray-600"
+          >
+            Projects
           </Link>
         </div>
         <div className="flex flex-col space-y-4">
@@ -53,10 +61,11 @@ export default function Footer() {
               Snippets
             </a>
           </Link> */}
-          <Link href="/resources">
-            <a className="text-gray-500 transition hover:text-gray-600">
-              Resources
-            </a>
+          <Link
+            href="/resources"
+            className="text-gray-500 transition hover:text-gray-600"
+          >
+            Resources
           </Link>
           {/*<Link href="/demos">
             <a className="text-gray-500 transition hover:text-gray-600">
