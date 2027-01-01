@@ -330,13 +330,21 @@ export default function Timeline() {
           title={
             <div>
               <a
-                className="pr-1 text-yellow-500"
+                className="px-1 text-yellow-500"
                 href="https://outmarket.ai"
                 target="_blank"
               >
                 Outmarket AI
               </a>{" "}
-              scales explosively 🚀
+              raises{" "}
+              <a
+                className="px-1 text-yellow-500"
+                href="https://outmarket.ai/blog/why-we-bet-on-insurance-and-why-the-industry-bet-on-us"
+                target="_blank"
+              >
+                $17M in Series A
+              </a>{" "}
+              to accelerate product development 💰
             </div>
           }
         >
@@ -355,28 +363,6 @@ export default function Timeline() {
             </span>
           </span>
         </Step>
-        <Step
-          title={
-            <div>
-              <a
-                className="px-1 text-yellow-500"
-                href="https://outmarket.ai"
-                target="_blank"
-              >
-                Outmarket AI
-              </a>{" "}
-              raises{" "}
-              <a
-                className="px-1 text-yellow-500"
-                href="https://outmarket.ai/blog/why-we-bet-on-insurance-and-why-the-industry-bet-on-us"
-                target="_blank"
-              >
-                $17M in Series A
-              </a>{" "}
-              to accelerate product development 💰
-            </div>
-          }
-        ></Step>
       </ul>
       <Year>2025</Year>
       <span className="mb-2 text-gray-700 dark:text-gray-400">
