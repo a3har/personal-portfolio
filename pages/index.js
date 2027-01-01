@@ -68,16 +68,9 @@ export default function Home() {
         <ProjectCard
           title="Outmarket AI: AI for Insurance"
           description="Platform that derives insights from Insurance data to help Insurance companies make better decisions."
-          href="https://outmarket.ai/"
+          story="outmarket-ai"
           Icon={Icons.Outmarket}
           tags={["Next.js", "React", "Postgres", "LLM", "AI"]}
-        />
-        <ProjectCard
-          title="Outmarket Lite"
-          description="A version of Outmarket that insurance agencies can sign up for and start using on their own."
-          story="outmarket-lite"
-          Icon={Icons.Outmarket}
-          tags={["Next.js", "React", "Postgres"]}
         />
         <ProjectCard
           title="Checkout Sections & Upsell AI"
