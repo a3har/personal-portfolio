@@ -1,0 +1,155 @@
+.avatar {
+  --look-x: 0;
+  --look-y: 0;
+  overflow: visible;
+}
+
+/* Eyes: a closed smile at rest, open while the cursor is moving. */
+.smilingEyes,
+.openEyes {
+  transition: opacity 0.12s linear;
+}
+
+.openEyes,
+.avatar[data-looking="true"] .smilingEyes {
+  opacity: 0;
+}
+
+.avatar[data-looking="true"] .openEyes {
+  opacity: 1;
+}
+
+.leftEye,
+.rightEye {
+  transition: transform 0.12s ease-out;
+}
+
+.leftEye {
+  transform: translate(calc(var(--look-x) * 26px), calc(var(--look-y) * 20px));
+}
+
+/* Less room before the edge of the face. */
+.rightEye {
+  transform: translate(calc(var(--look-x) * 8px), calc(var(--look-y) * 18px));
+}
+
+.blink {
+  transform-origin: 600px 262px;
+  animation: blink 4s infinite;
+}
+
+.head {
+  transform-origin: 540px 430px;
+  transition: transform 0.35s ease-out;
+}
+
+.avatar[data-looking="true"] .head {
+  transform: translate(calc(var(--look-x) * 8px), calc(var(--look-y) * 5px))
+    rotate(calc(var(--look-x) * 4deg));
+}
+
+/* Guitar: only on the page while Spotify is playing. */
+.guitar {
+  animation: pickUp 0.45s ease-out;
+}
+
+.nod {
+  transform-origin: 540px 430px;
+}
+
+.avatar[data-playing="true"] .nod {
+  animation: nod 1.2s ease-in-out infinite alternate;
+}
+
+.strumHand {
+  transform-origin: 490px 1060px;
+  animation: strum 0.6s ease-in-out infinite alternate;
+}
+
+.fretHand {
+  animation: fret 4.8s ease-in-out infinite;
+}
+
+.note {
+  opacity: 0;
+  animation: float 3.6s ease-out infinite;
+}
+
+.noteLate {
+  animation-delay: 1.8s;
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes pickUp {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+
+@keyframes nod {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg) translateY(6px);
+  }
+}
+
+@keyframes strum {
+  from {
+    transform: rotate(7deg);
+  }
+  to {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes fret {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  50%,
+  95% {
+    transform: translate(-24px, 10px);
+  }
+}
+
+@keyframes float {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) rotate(-8deg);
+  }
+  25%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-180px) rotate(10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar *,
+  .avatar[data-playing="true"] .nod {
+    animation: none;
+    transition: none;
+  }
+
+  .note {
+    opacity: 1;
+  }
+}
