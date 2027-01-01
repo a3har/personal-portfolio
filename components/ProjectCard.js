@@ -1,13 +1,20 @@
-import Icons from "./Icons";
+import Link from "next/link";
 
-export default function ProjectCard({ title, description, href, Icon, tags }) {
-  return (
+// A card with a `story` opens that project's own page. Without one, it sends
+// people to `href` in a new tab.
+export default function ProjectCard({
+  title,
+  description,
+  href,
+  story,
+  Icon,
+  tags,
+}) {
+  const card = (
     <a
       className="w-full mb-4 hover:shadow"
-      href={href}
       aria-label={title}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...(!story && { href, target: "_blank", rel: "noopener noreferrer" })}
     >
       <div className="flex items-center p-4 border border-gray-200 rounded dark:border-gray-800">
         <div className="h-full ">
@@ -30,8 +37,15 @@ export default function ProjectCard({ title, description, href, Icon, tags }) {
               </p>
             ))}
           </div>
+          {story && (
+            <p className="mt-2 text-sm font-medium text-gray-900 dark:text-gray-100">
+              Read the story →
+            </p>
+          )}
         </div>
       </div>
     </a>
   );
+
+  return story ? <Link href={`/projects/${story}`}>{card}</Link> : card;
 }

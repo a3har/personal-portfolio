@@ -1,0 +1,55 @@
+---
+title: "Checkout Sections & Upsell AI"
+hook: "Giving Shopify stores their custom checkout back, just as the old way was being switched off."
+summary: "A Shopify app for customising checkout, built while Shopify was retiring the old way of doing it."
+order: 2
+icon: "Checkout"
+role: "Senior Engineer"
+when: "Launched April 2023"
+builtWith: "React, Node, Shopify"
+---
+
+## The problem
+
+For years, big Shopify stores changed their checkout by editing one file, checkout.liquid. Then Shopify announced it was [retiring that file](https://shopify.dev/changelog/checkout-liquid-will-no-longer-work-for-in-checkout-pages-starting-august-13-2024), and gave stores until August 2024 to move the main checkout pages to something new.
+
+Every custom message, discount rule and product offer in there had to be rebuilt. That is a lot of work for a store to take on alone.
+
+## What I did
+
+I worked on an app that let merchants add those pieces back themselves, using Shopify's new checkout system. They could recommend products, ask for delivery instructions, show payment badges, or check a shopper's age before selling them something restricted.
+
+<StoryImagePair>
+  <StoryImage
+    src="/static/projects/checkout-recommendations.jpg"
+    alt="A phone checkout with a Recommended for you box offering two T-shirts"
+    caption="Product recommendations inside the checkout."
+  />
+  <StoryImage
+    src="/static/projects/checkout-age-check.jpg"
+    alt="Two phone checkouts asking for the shopper's age, one showing an error"
+    caption="An age check that can stop the order."
+  />
+</StoryImagePair>
+
+The other half was discounts. Discount codes are easy to abuse, so merchants could set limits on each one: a minimum or maximum cart value, a minimum number of items, or products the discount should never touch.
+
+<StoryImage
+  src="/static/projects/checkout-discounts.jpg"
+  alt="The app's discount settings, with cart value limits and excluded products"
+  caption="Setting the limits on a discount. All pictures are from the app's Shopify listing."
+/>
+
+<NeedsAzhar>
+  Which parts were yours, and who else worked on it. Also the trickiest bit of
+  working inside Shopify's checkout.
+</NeedsAzhar>
+
+## The result
+
+The app went live on the Shopify App Store in April 2023, more than a year before the deadline for those pages. It has since been taken off the store.
+
+<NeedsAzhar>
+  How many stores used it, or what it did for their order value. And one line on
+  why it was taken down, if you want to say.
+</NeedsAzhar>

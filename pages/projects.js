@@ -5,8 +5,15 @@ import ProjectCard from "@/components/ProjectCard"
 import Contact from "@/components/Contact"
 import { NAME } from "constants/app"
 import Icons from "@/components/Icons"
+import { getStories } from "@/lib/stories"
 
-export default function projects() {
+export async function getStaticProps() {
+  const stories = await getStories()
+
+  return { props: { stories: stories.map(({ slug }) => slug) } }
+}
+
+export default function projects({ stories }) {
   return (
     <Container
       title={`Projects – ${NAME}`}
@@ -25,6 +32,13 @@ export default function projects() {
           Full-Stack
         </h3>
         <ProjectCard
+          title="Outmarket Lite"
+          description="A version of Outmarket that insurance agencies can sign up for and start using on their own."
+          story="outmarket-lite"
+          Icon={Icons.Outmarket}
+          tags={["Next.js", "React", "Postgres"]}
+        />
+        <ProjectCard
           title="Zella AI: The AI Gateway"
           description="Unified API Gateway for adding AI"
           href="https://zella.ai/"
@@ -34,7 +48,7 @@ export default function projects() {
         <ProjectCard
           title="Checkout Sections & Upsell AI"
           description="Checkout Customizations. Order & Shipping Upsell, Checkout Rules, Delivery & Payment Customizations"
-          href="https://apps.shopify.com/future-ai-custom-discounts"
+          story="checkout-sections"
           Icon={Icons.Checkout}
           tags={["React", "Node", "Shopify"]}
         />
@@ -54,6 +68,7 @@ export default function projects() {
           title="Rent Rover - UI Design"
           description="A feature packed dashboard for landlords for tenant and property management."
           href="https://www.figma.com/file/S9W24aZWF3jKfU2yx6MMWU/RentRover?type=design&node-id=0%3A1&mode=design&t=CHmTJ6zwZZcFBIOW-1"
+          story={stories.includes("rent-rover") && "rent-rover"}
           Icon={Icons.RentRover}
           tags={["React", "Frontend"]}
         />

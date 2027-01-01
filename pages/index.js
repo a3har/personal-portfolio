@@ -73,9 +73,16 @@ export default function Home() {
           tags={["Next.js", "React", "Postgres", "LLM", "AI"]}
         />
         <ProjectCard
+          title="Outmarket Lite"
+          description="A version of Outmarket that insurance agencies can sign up for and start using on their own."
+          story="outmarket-lite"
+          Icon={Icons.Outmarket}
+          tags={["Next.js", "React", "Postgres"]}
+        />
+        <ProjectCard
           title="Checkout Sections & Upsell AI"
           description="Checkout Customizations. Order & Shipping Upsell, Checkout Rules, Delivery & Payment Customizations"
-          href="https://apps.shopify.com/future-ai-custom-discounts"
+          story="checkout-sections"
           Icon={Icons.Checkout}
           tags={["React", "Node", "Shopify"]}
         />
