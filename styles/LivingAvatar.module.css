@@ -20,12 +20,12 @@
 }
 
 .eye {
-  transform: translate(calc(var(--look-x) * 20px), calc(var(--look-y) * 16px));
+  transform: translate(calc(var(--look-x) * 15px), calc(var(--look-y) * 9px));
   transition: transform 0.12s ease-out;
 }
 
 .blink {
-  transform-origin: 547px 214px;
+  transform-origin: 362px 374px;
   animation: blink 4s infinite;
 }
 
