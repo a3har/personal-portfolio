@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import styles from "@/styles/Playground.module.css"
+import styles from "@/styles/Projects.module.css"
 
 // `at` is how far down the page (in %) the row is printed
 const ROWS = [
@@ -59,7 +59,7 @@ const status = ({ value, min, max }) =>
 const position = ({ value, min, max }) =>
   Math.max(4, Math.min(96, 33 + ((value - min) / (max - min)) * 34))
 
-export default function LabReportToy() {
+export default function LabReportDemo() {
   const [scan, setScan] = useState(START)
   const [view, setView] = useState("table")
   const paper = useRef(null)
@@ -223,7 +223,7 @@ export default function LabReportToy() {
           Scan it for me
         </button>
         <p className={styles.caption}>
-          Made-up report. This one is scripted, not the real model.
+          This demo is scripted. The real model isn’t running here.
         </p>
       </div>
     </>

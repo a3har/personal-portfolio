@@ -89,7 +89,7 @@ export default function Container(props) {
             </svg>
           )}
         </button>
-        <div className="text-sm sm:text-base">
+        <div>
           <NextLink href="/">
             <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">Home</a>
           </NextLink>
@@ -110,14 +110,6 @@ export default function Container(props) {
           <NextLink href="/projects">
             <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">
               Projects
-            </a>
-          </NextLink>
-          <NextLink href="/playground">
-            <a
-              aria-label="Playground"
-              className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
-            >
-              Play<span className="hidden sm:inline">ground</span>
             </a>
           </NextLink>
         </div>

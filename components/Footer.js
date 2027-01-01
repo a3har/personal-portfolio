@@ -37,11 +37,6 @@ export default function Footer() {
               Projects
             </a>
           </Link>
-          <Link href="/playground">
-            <a className="text-gray-500 transition hover:text-gray-600">
-              Playground
-            </a>
-          </Link>
         </div>
         <div className="flex flex-col space-y-4">
           <ExternalLink href={Social.GITHUB_URL}>GitHub</ExternalLink>

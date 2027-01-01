@@ -1,5 +1,5 @@
 import { useState } from "react"
-import styles from "@/styles/Playground.module.css"
+import styles from "@/styles/Projects.module.css"
 
 // Text in { } is the part that answers the question
 const CLAUSES = [
@@ -52,7 +52,7 @@ const QUESTIONS = [
   },
 ]
 
-export default function PolicyToy() {
+export default function PolicyDemo() {
   const [selected, setSelected] = useState(QUESTIONS[0])
 
   return (
@@ -93,7 +93,7 @@ export default function PolicyToy() {
         })}
       </div>
       <p className={styles.caption}>
-        Made-up policy with answers I wrote by hand. No AI is running here.
+        I wrote these answers by hand. No AI is running here.
       </p>
     </>
   )

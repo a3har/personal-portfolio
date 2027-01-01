@@ -1,4 +1,4 @@
-/* The toys are drawn like the homepage illustration: black ink on white,
+/* The demos are drawn like the homepage illustration: black ink on white,
    sitting on the highlighter colours. They look the same in dark mode. */
 .stage {
   padding: 24px;
@@ -340,28 +340,311 @@
   transition: background-size 0.7s ease-out;
 }
 
-/* Guitar */
-.guitar {
-  position: relative;
-  margin-bottom: 20px;
-  border: 2.5px solid #000;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fff;
+/* Glood */
+.shop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
 }
-.guitar svg {
+.viewing {
+  padding: 24px;
+  text-align: center;
+}
+.viewing svg {
+  width: 130px;
+  margin: 0 auto 16px;
+  animation: pop 0.35s ease-out;
+}
+.viewing strong {
+  display: block;
+  font-size: 20px;
+}
+.shelf {
+  padding: 20px;
+  border-left: 2.5px solid #000;
+}
+.shelf ul {
+  display: grid;
+  gap: 8px;
+}
+.stage .pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 12px;
+  background: #fff;
+  text-align: left;
+  animation: land 0.3s ease-out;
+}
+.stage .pick:hover {
+  background: #f3f4f6;
+}
+.pick svg {
+  flex: none;
+  width: 40px;
+}
+.pick span {
+  flex: 1;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* Zella */
+.gateway {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  margin: 16px 0;
+}
+.code {
+  padding: 24px 0;
+  background: #000;
+  color: #d1d5db;
+  font-size: 14px;
+  line-height: 1.9;
+  overflow-x: auto;
+}
+.code span {
+  display: block;
+  padding: 0 20px;
+}
+.code .changed {
+  background: #fde68a;
+  color: #000;
+  font-weight: 700;
+}
+.map {
   width: 100%;
   height: auto;
+  padding: 12px;
 }
-/* Only this part catches touches, so a phone can still scroll past */
-.strumZone {
+.packet {
+  animation: travel 1.1s ease-in-out forwards;
+}
+@keyframes travel {
+  0% {
+    offset-distance: 0%;
+  }
+  50% {
+    offset-distance: 100%;
+  }
+  100% {
+    offset-distance: 0%;
+  }
+}
+
+/* Rent Rover */
+.property {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 28px;
+  align-items: end;
+}
+.building {
+  border: 2.5px solid #000;
+  border-bottom-width: 6px;
+  background: #fff;
+}
+.roof {
+  height: 18px;
+  margin: -2.5px -12px 0;
+  background: #000;
+}
+.windows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px 20px;
+}
+.stage .window {
+  height: 66px;
+  padding: 0;
+  border-radius: 4px;
+  line-height: 1.25;
+}
+.window small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+.paid {
+  background: #fde047;
+}
+.due {
+  background: #374151;
+  color: #fff;
+}
+.empty {
+  background: #fff;
+}
+.stage .empty {
+  border-style: dashed;
+}
+.stage .window[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px #e11d48;
+}
+.door {
+  width: 40px;
+  height: 46px;
+  margin: 0 auto;
+  border: 2.5px solid #000;
+  border-bottom: 0;
+  background: #e11d48;
+}
+.ledger {
+  padding: 20px;
+}
+.ledger h4 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.ledger .hint {
+  min-height: 44px;
+}
+.meter {
+  height: 14px;
+  margin: 8px 0 20px;
+  border: 2px solid #000;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: #fde047;
+  border-right: 2px solid #000;
+  transition: width 0.5s ease-out;
+}
+
+/* GRE Ninja and Food Menu sit side by side, so they share a height */
+.flashcard,
+.restaurant {
+  position: relative;
+  height: 260px;
+  margin-bottom: 16px;
+  perspective: 2400px;
+}
+.stage .flipper {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+.stage .flipped {
+  transform: rotateY(180deg);
+}
+.face {
   position: absolute;
   top: 0;
-  bottom: 0;
-  left: 48%;
   right: 0;
-  cursor: pointer;
-  touch-action: none;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  border: 2.5px solid #000;
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 400;
+  text-align: center;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.face strong {
+  font-size: 28px;
+  line-height: 1.2;
+}
+.face em {
+  color: #4b5563;
+}
+.back {
+  background: #000;
+  color: #fff;
+  transform: rotateY(180deg);
+}
+.back strong {
+  font-size: 19px;
+}
+.back em {
+  color: #d1d5db;
+}
+.restaurant {
+  border: 2.5px solid #000;
+  background: #fff;
+}
+.awning {
+  height: 44px;
+  border-bottom: 2.5px solid #000;
+  background: repeating-linear-gradient(90deg, #e11d48 0 24px, #fff 24px 48px);
+}
+.menu {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 16px 20px;
+}
+.menu .label {
+  text-align: center;
+}
+.panel {
+  position: absolute;
+  top: 44px;
+  bottom: 0;
+  width: 50%;
+  border: 2.5px solid #000;
+  background: #374151;
+  transition: transform 0.7s ease-in-out;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  bottom: 84px;
+  left: 16px;
+  border: 2.5px solid #000;
+  background: #bfdbfe;
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  bottom: 44px;
+  width: 6px;
+  height: 28px;
+  border-radius: 3px;
+  background: #fde047;
+}
+.left {
+  left: 0;
+  transform-origin: left;
+}
+.left::after {
+  right: 8px;
+}
+.right {
+  right: 0;
+  transform-origin: right;
+}
+.right::after {
+  left: 8px;
+}
+.open .left {
+  transform: rotateY(-95deg);
+}
+.open .right {
+  transform: rotateY(95deg);
 }
 
 @media (max-width: 640px) {
@@ -370,15 +653,23 @@
     padding: 16px;
   }
   .checkout,
-  .lab {
+  .lab,
+  .shop,
+  .gateway,
+  .property {
     grid-template-columns: minmax(0, 1fr);
   }
-  .checkout .summary {
+  .checkout .summary,
+  .shelf {
     border-left: 0;
     border-top: 2.5px solid #000;
   }
   .paper {
     margin: 0 8px;
+  }
+  .building {
+    width: 236px;
+    margin: 0 auto;
   }
   .answer {
     flex-direction: column;

@@ -1,5 +1,5 @@
 import { useState } from "react"
-import styles from "@/styles/Playground.module.css"
+import styles from "@/styles/Projects.module.css"
 
 const FREE_SHIPPING_AT = 50
 const SHIPPING = 6
@@ -55,7 +55,7 @@ const KIT = { id: "kit", name: "Pour-over kit", price: 38 }
 
 const money = (n) => `$${n.toFixed(2)}`
 
-export default function CheckoutToy() {
+export default function CheckoutDemo() {
   const [added, setAdded] = useState([])
   const [placed, setPlaced] = useState(false)
 
