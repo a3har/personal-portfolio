@@ -31,6 +31,7 @@ export default function projects() {
         </h2>
 
         <ProjectDemo
+          id="outmarket-ai"
           title="Outmarket AI: AI for Insurance"
           Icon={Icons.Outmarket}
           tags={["Next.js", "React", "Postgres", "LLM", "AI"]}
@@ -42,6 +43,7 @@ export default function projects() {
         </ProjectDemo>
 
         <ProjectDemo
+          id="checkout-sections"
           title="Checkout Sections & Upsell AI"
           Icon={Icons.Checkout}
           tags={["React", "Node", "Shopify"]}
@@ -52,6 +54,7 @@ export default function projects() {
         </ProjectDemo>
 
         <ProjectDemo
+          id="glood"
           title="Glood Product Recommendations"
           Icon={Icons.Glood}
           tags={["React", "Django", "Shopify"]}

@@ -26,7 +26,8 @@ const Mark = ({ type }) => (
 const countOf = (filter) =>
   YEARS.reduce(
     (total, { moments }) =>
-      total + moments.filter((m) => filter === "all" || m.type === filter).length,
+      total +
+      moments.filter((m) => filter === "all" || m.type === filter).length,
     0
   )
 
@@ -149,7 +150,7 @@ const Moment = ({ moment, id, startOpen, tilt }) => {
       <span
         aria-hidden="true"
         className={cx(
-          "relative flex items-center justify-center flex-none w-10 h-10 mr-4 text-xl bg-white border-2",
+          "relative flex items-center justify-center flex-none w-10 h-10 mr-4 text-xl text-gray-900 bg-white border-2",
           type === "work"
             ? "border-yellow-500 rounded-lg"
             : "border-pink-500 rounded-full"

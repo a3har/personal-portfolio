@@ -2,6 +2,7 @@ import styles from "@/styles/Projects.module.css"
 
 // Shared frame for a project: who, what, and a small piece of it to play with
 export default function ProjectDemo({
+  id,
   title,
   Icon,
   tags,
@@ -11,7 +12,11 @@ export default function ProjectDemo({
   intro,
 }) {
   return (
-    <section className="w-full min-w-0 mb-20">
+    <section
+      id={id}
+      className="w-full min-w-0 mb-20"
+      style={{ scrollMarginTop: "8rem" }}
+    >
       <div className="flex items-center mb-2">
         {Icon && <Icon className="flex-none w-8 h-8 mr-3" />}
         <h3 className="text-xl font-bold tracking-tight text-black md:text-2xl dark:text-white">

@@ -1,37 +1,54 @@
-import Icons from "./Icons";
+import Link from "next/link"
+import cx from "clsx"
 
-export default function ProjectCard({ title, description, href, Icon, tags }) {
+// A home page card. `wide` puts the drawing beside the text on larger screens.
+export default function ProjectCard({
+  title,
+  description,
+  href,
+  Icon,
+  Art,
+  color,
+  tags,
+  sunset,
+  wide,
+}) {
   return (
-    <a
-      className="w-full mb-4 hover:shadow"
+    <Link
       href={href}
-      aria-label={title}
-      target="_blank"
-      rel="noopener noreferrer"
+      className={cx(
+        "flex flex-col h-full overflow-hidden border border-gray-200 rounded-xl dark:border-gray-800 hover:border-gray-900 dark:hover:border-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500",
+        wide && "sm:flex-row sm:col-span-2"
+      )}
     >
-      <div className="flex items-center p-4 border border-gray-200 rounded dark:border-gray-800">
-        <div className="h-full ">
-          {Icon && <Icon className="w-8 ml-2 mr-4" />}
-        </div>
-        <div>
-          <h4 className="text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100">
-            {title}
-          </h4>
-          <p className="leading-5 text-gray-700 dark:text-gray-300">
-            {description}
-          </p>
-          <div className="flex pt-2 space-x-2 md:flex-row">
-            {tags?.map((tag, idx) => (
-              <p
-                key={idx}
-                className={`leading-5 dark:border text-gray-700 dark:text-gray-300 dark:bg-transparent rounded-md text-xs italic bg-gray-50  `}
-              >
-                {tag}
-              </p>
-            ))}
-          </div>
+      <div
+        className={cx(
+          "flex items-center justify-center flex-none px-4 py-5",
+          wide && "sm:w-1/2"
+        )}
+        style={{ backgroundColor: color }}
+      >
+        <div className="w-full max-w-xs">
+          <Art />
         </div>
       </div>
-    </a>
-  );
+      <div className="flex flex-col justify-center flex-1 p-5">
+        <h4 className="flex items-center text-lg font-bold leading-6 tracking-tight text-gray-900 dark:text-gray-100">
+          <Icon className="flex-none w-6 h-6 mr-2" />
+          {title}
+          {sunset && (
+            <span className="ml-2 text-sm font-normal tracking-normal text-gray-500 dark:text-gray-400">
+              (sunset)
+            </span>
+          )}
+        </h4>
+        <p className="mt-2 leading-6 text-gray-700 dark:text-gray-300">
+          {description}
+        </p>
+        <p className="pt-3 mt-auto text-sm text-gray-500 dark:text-gray-400">
+          {tags.join(", ")}
+        </p>
+      </div>
+    </Link>
+  )
 }

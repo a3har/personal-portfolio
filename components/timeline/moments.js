@@ -11,6 +11,16 @@ const A = ({ href, children }) => (
   </a>
 )
 
+// A product that is no longer running, so there is nothing to link to
+const Sunset = ({ children }) => (
+  <>
+    {children}{" "}
+    <span className="text-sm font-normal text-gray-500 dark:text-gray-400">
+      (sunset)
+    </span>
+  </>
+)
+
 /**
  * Newest first. Each moment takes:
  *   type    "work" or "life", used by the filter
@@ -151,7 +161,7 @@ export const YEARS = [
       {
         type: "work",
         Icon: Icons.Zella,
-        title: <A href="https://zella.ai/">Zella AI: The AI Gateway</A>,
+        title: <Sunset>Zella AI: The AI Gateway</Sunset>,
         points: [
           "Led the development of a robust AI gateway tool.",
           "Ensured seamless AI integrations and operations.",
@@ -162,10 +172,7 @@ export const YEARS = [
         Icon: Icons.Checkout,
         title: (
           <>
-            Shopify Plugin:{" "}
-            <A href="https://apps.shopify.com/future-ai-custom-discounts">
-              Checkout Sections & Upsell AI
-            </A>
+            Shopify Plugin: <Sunset>Checkout Sections & Upsell AI</Sunset>
           </>
         ),
         points: [
@@ -229,10 +236,7 @@ export const YEARS = [
         emoji: "📱",
         title: (
           <>
-            Took ownership of{" "}
-            <A href="https://apps.shopify.com/otis-pwa-push-notifications">
-              PWA Mobile App & Notifications
-            </A>
+            Took ownership of <Sunset>PWA Mobile App & Notifications</Sunset>
           </>
         ),
         points: ["Brought back PWA functionality", "Revamped onboarding"],
@@ -260,9 +264,7 @@ export const YEARS = [
         title: (
           <>
             Developed a dashboard for{" "}
-            <A href="https://apps.shopify.com/checkout-upsell-promotions">
-              Checkout Upsell & Promotions
-            </A>
+            <Sunset>Checkout Upsell & Promotions</Sunset>
           </>
         ),
         text:
@@ -320,9 +322,7 @@ export const YEARS = [
         points: [
           <>
             Developed reusable components in Angular, Ionic and Typescript for{" "}
-            <A href="https://play.google.com/store/apps/details?id=com.GREninja.GRE.vocabulary">
-              GRE Ninja
-            </A>
+            <Sunset>GRE Ninja</Sunset>
           </>,
           "Designing and Prototyping of screens in Figma",
           "Dockerization and Setting up CI / CD pipeline",

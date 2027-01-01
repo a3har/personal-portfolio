@@ -2,6 +2,11 @@ import Container from "@/components/Container"
 import Link from "next/link"
 import BlogPost from "@/components/BlogPost"
 import ProjectCard from "@/components/ProjectCard"
+import {
+  CheckoutArt,
+  InsuranceArt,
+  RecommendationsArt,
+} from "@/components/projects/CardArt"
 import Timeline from "@/components/Timeline"
 import Contact from "@/components/Contact"
 
@@ -18,6 +23,8 @@ import { StaticLinkPreview } from "@/components/StaticLinkPreview"
 import * as AppConfig from "constants/app"
 import Icons from "@/components/Icons"
 import LivingAvatar from "@/components/LivingAvatar"
+
+const [PURPLE, PINK, , YELLOW] = LIGHT_COLORS
 
 export default function Home() {
   const [colors, setColors] = useState([])
@@ -69,48 +76,43 @@ export default function Home() {
         <h3 className="mt-8 mb-4 text-2xl font-bold tracking-tight text-black md:text-4xl dark:text-white">
           Projects
         </h3>
-        <ProjectCard
-          title="Outmarket AI: AI for Insurance"
-          description="Platform that derives insights from Insurance data to help Insurance companies make better decisions."
-          href="https://outmarket.ai/"
-          Icon={Icons.Outmarket}
-          tags={["Next.js", "React", "Postgres", "LLM", "AI"]}
-        />
-        <ProjectCard
-          title="Checkout Sections & Upsell AI"
-          description="Checkout Customizations. Order & Shipping Upsell, Checkout Rules, Delivery & Payment Customizations"
-          href="https://apps.shopify.com/future-ai-custom-discounts"
-          Icon={Icons.Checkout}
-          tags={["React", "Node", "Shopify"]}
-        />
-        <ProjectCard
-          title="Glood Product Recommendations"
-          description="Boost Conversions & AoV by showing Personalized Product Recommendations, Upselling, Cross Selling."
-          href="https://apps.shopify.com/recommendation-kit"
-          Icon={Icons.Glood}
-          tags={["React", "Django", "Shopify"]}
-        />
+        <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+          <ProjectCard
+            wide
+            title="Outmarket AI"
+            description="Helps insurance agencies get through their paperwork faster, from the first quote to the final policy."
+            href="/projects#outmarket-ai"
+            Icon={Icons.Outmarket}
+            Art={InsuranceArt}
+            color={PURPLE}
+            tags={["Next.js", "React", "Postgres", "LLM"]}
+          />
+          <ProjectCard
+            title="Checkout Sections"
+            description="A Shopify app that adds offers and rules to the checkout."
+            href="/projects#checkout-sections"
+            Icon={Icons.Checkout}
+            Art={CheckoutArt}
+            color={YELLOW}
+            tags={["React", "Node", "Shopify"]}
+            sunset
+          />
+          <ProjectCard
+            title="Glood"
+            description="A Shopify app that suggests what shoppers are likely to want next."
+            href="/projects#glood"
+            Icon={Icons.Glood}
+            Art={RecommendationsArt}
+            color={PINK}
+            tags={["React", "Django", "Shopify"]}
+          />
+        </div>
 
         <Link
           href="/projects"
-          type="button"
-          className="flex items-center px-4 py-2 mx-auto my-4 text-sm font-medium text-gray-900 rounded-md dark:text-gray-100"
+          className="px-4 py-3 mx-auto my-4 text-sm font-medium text-gray-900 underline rounded-md dark:text-gray-100"
         >
-          See More
-          <svg
-            className="w-4 h-4 ml-1"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
+          See all projects
         </Link>
         <Timeline />
         <Contact />
