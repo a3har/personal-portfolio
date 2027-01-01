@@ -1,12 +1,16 @@
+import Link from "next/link"
+
 import styles from "@/styles/Projects.module.css"
 
-// Shared frame for a project: who, what, and a small piece of it to play with
+// Shared frame for a project: who, what, and a small piece of it to play with.
+// `story` is the name of its page under /projects, if it has one.
 export default function ProjectDemo({
   title,
   Icon,
   tags,
   color,
   link,
+  story,
   children,
   intro,
 }) {
@@ -20,6 +24,13 @@ export default function ProjectDemo({
       </div>
       <p className="leading-7 text-gray-600 dark:text-gray-400">
         {intro}{" "}
+        {story && (
+          <Link href={`/projects/${story}`}>
+            <a className="mr-3 font-medium text-gray-900 whitespace-nowrap underline dark:text-gray-100">
+              Read the story
+            </a>
+          </Link>
+        )}
         {link && (
           <a
             className="font-medium text-gray-900 underline dark:text-gray-100"
