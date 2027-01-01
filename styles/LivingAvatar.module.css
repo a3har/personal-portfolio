@@ -19,13 +19,22 @@
   opacity: 1;
 }
 
-.eye {
-  transform: translate(calc(var(--look-x) * 13px), calc(var(--look-y) * 9px));
+.leftEye,
+.rightEye {
   transition: transform 0.12s ease-out;
 }
 
+.leftEye {
+  transform: translate(calc(var(--look-x) * 26px), calc(var(--look-y) * 20px));
+}
+
+/* Less room before the edge of the face. */
+.rightEye {
+  transform: translate(calc(var(--look-x) * 8px), calc(var(--look-y) * 18px));
+}
+
 .blink {
-  transform-origin: 291px 224px;
+  transform-origin: 600px 262px;
   animation: blink 4s infinite;
 }
 
