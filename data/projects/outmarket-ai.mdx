@@ -1,7 +1,7 @@
 ---
 title: "Outmarket AI"
-hook: "Joining an insurance startup as engineer #3, and helping it grow into something agencies can sign up for on their own."
-summary: "What I've built at Outmarket AI since joining as engineer #3, from the first UI to self-serve sign-up."
+hook: "An AI platform that takes the retyping, checking and comparing off an insurance broker's desk."
+summary: "What I've built at Outmarket AI, an AI platform for insurance agencies, since joining as engineer #3."
 order: 1
 icon: "Outmarket"
 role: "Senior Software Engineer"
@@ -11,44 +11,79 @@ link: "https://outmarket.ai/"
 linkText: "Visit Outmarket AI"
 ---
 
+<StoryImage
+  src="/static/projects/outmarket-policy-check.jpg"
+  alt="Outmarket's Policy Check screen, listing coverage problems marked critical, high or low"
+  caption="Policy Check compares the old policy, the quote and the new policy, and ranks what doesn't match."
+/>
+
 ## The problem
 
-Insurance agencies run on documents. Every client means proposals to write, quotes to compare and policies to check. Outmarket uses AI to take on that work.
+Insurance brokers spend much of the day on documents. They compare quotes line by line, check each new policy against the last one, and rebuild proposals by hand. It is slow, and a missed detail can leave a client without the cover they thought they had.
 
-When I joined in 2024 as engineer #3, the product was young and there was plenty left to build.
+Outmarket is one platform for that work. Brokers upload their documents, and it compares quotes, checks policies, builds proposals and fills in forms, pointing back to the page each answer came from.
 
 ## What I did
 
+I joined in 2024 as engineer #3.
+
 **Shaped the interface.** I have co-led all UI development, looking after design quality and how the frontend is built as the team grew. We started in Flutter, which was new to me, and later moved the whole frontend to React.
 
-**Built tools for the daily work.** I built AI workflow tools that simplify the long, industry-specific processes insurance teams deal with.
+**Built AI workflow tools.** These simplify the long, industry-specific processes that insurance teams deal with.
 
-**Opened the door to self-serve.** Getting a new customer started used to be a manual effort. In 2025 I led the move to clients getting started on their own, which meant building billing, user management and the internal tools behind it all.
+**Opened the door to self-serve.** Getting a new customer started used to be a manual effort. In 2025 I led the move to clients getting started on their own, which meant building billing, user management and internal tools. It is what lets agencies now [sign up on the website](https://outmarket.ai/blog/meet-outmarket-lite-an-ai-jump-start-for-any-agency) and start the same day, on a plan called Lite.
 
-That groundwork led to Lite, a version of Outmarket any agency can sign up for on the website. I helped launch it in October 2026.
+<StoryImagePair>
+  <StoryImage
+    src="/static/projects/outmarket-workflow-builder.jpg"
+    alt="The Create Workflow screen, with a workflow described in plain English"
+    caption="Describing a new workflow in plain English."
+  />
+  <StoryImage
+    src="/static/projects/outmarket-design-blocks.jpg"
+    alt="A style panel for setting fonts, headings and table colours"
+    caption="Setting an agency's style for its proposals."
+  />
+</StoryImagePair>
 
-<SignupCompare />
-
-<StoryImage
-  src="/static/projects/outmarket-lite-launch.jpg"
-  alt="Launch graphic that reads: Introducing Outmarket Lite"
-  caption="The Lite launch graphic, from Outmarket's blog."
-/>
+<NeedsAzhar>
+  Which screens and workflows you built yourself, so the pictures can show your
+  own work. These three are from Outmarket's public website.
+</NeedsAzhar>
 
 <NeedsAzhar>
   One hard decision you made, such as the move from Flutter to React, and what
   you gave up for it. This is the part people remember.
 </NeedsAzhar>
 
-<NeedsAzhar>
-  A screenshot of the product, once Outmarket says which screens can be public.
-</NeedsAzhar>
-
 ## The result
 
-Outmarket is now used by [more than 300 agencies and 10,000 people](https://outmarket.ai/blog/outmarket-raises-34.5-million-series-b-four-months-after-our-series-a), including over a quarter of the top 100 US brokers. And a small agency can [sign up and run its first workflow the same day](https://outmarket.ai/blog/meet-outmarket-lite-an-ai-jump-start-for-any-agency), with no sales call.
+More than 300 agencies and 10,000 people now use Outmarket, including [30 of the top 100 US brokers](https://outmarket.ai/blog/thank-you-for-an-incredible-2026). Here is what three of them [gained](https://outmarket.ai/):
+
+<BeforeAfterGroup>
+  <BeforeAfter
+    before="4 to 4.5 days"
+    after="3 hours"
+    task="Processing 61 insurance certificates"
+    customer="Houchens Insurance Group"
+  />
+  <BeforeAfter
+    before="3 to 4 hours"
+    after="30 to 60 min"
+    task="Creating a large client proposal"
+    customer="Moody Insurance Agency"
+  />
+  <BeforeAfter
+    before="4 to 8 hours"
+    after="20 to 30 min"
+    task="Reviewing complex documents"
+    customer="The MJ Companies"
+  />
+</BeforeAfterGroup>
+
+These are the whole team's results, not mine alone.
 
 <NeedsAzhar>
   A number closer to your own work, if Outmarket agrees to share one. For
-  example, how long setup took before and after.
+  example, how long setup took before and after self-serve.
 </NeedsAzhar>
