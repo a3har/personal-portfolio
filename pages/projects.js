@@ -1,7 +1,7 @@
 import Container from "@/components/Container"
 import Icons from "@/components/Icons"
 import ProjectDemo from "@/components/projects/ProjectDemo"
-import PolicyDemo from "@/components/projects/PolicyDemo"
+import InsuranceDemo from "@/components/projects/InsuranceDemo"
 import CheckoutDemo from "@/components/projects/CheckoutDemo"
 import RecommendationsDemo from "@/components/projects/RecommendationsDemo"
 import GatewayDemo from "@/components/projects/GatewayDemo"
@@ -36,10 +36,10 @@ export default function projects() {
           Icon={Icons.Outmarket}
           tags={["Next.js", "React", "Postgres", "LLM", "AI"]}
           color={PURPLE}
-          intro="We help insurance teams get answers out of long documents. Pick something that went wrong at this café and see where the answer is hiding."
+          intro="Insurance agencies use it to get through their paperwork faster, from the first quote to the final policy. Renew this café’s insurance to try three of the jobs it does."
           link={{ href: "https://outmarket.ai/", label: "Visit Outmarket AI" }}
         >
-          <PolicyDemo />
+          <InsuranceDemo />
         </ProjectDemo>
 
         <ProjectDemo
