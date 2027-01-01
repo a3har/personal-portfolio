@@ -55,9 +55,9 @@ const line = {
 
 const FRET_ARM = "M804 690C812 880 826 1010 852 1110C880 1210 934 1190 952 1010"
 
-const SKIN = "#E0B08C"
-const BEARD = "#2E211C"
-const GOLD = "#7A4E08"
+// Black and white for now. Change this to give him a skin tone.
+const SKIN = "white"
+const FRAMES = "black"
 const LENSES =
   "M190 204C212 196 250 195 274 200C282 203 283 212 281 224C278 238 272 250 262 259C252 267 222 267 211 260C198 250 189 234 186 216C185 209 186 206 190 204ZM396 204C374 196 334 195 310 200C302 203 301 212 303 224C306 238 312 250 322 259C332 267 362 267 373 260C386 250 395 234 398 216C399 209 398 206 396 204Z"
 
@@ -70,20 +70,45 @@ const SKIN_AREAS =
 
 const Shirt = () => (
   <>
-    <g clipPath="url(#avatar-shirt)">
+    {/* Torso */}
+    <g clipPath="url(#avatar-torso)">
+      <path d="M200 420H860V1360H200Z" fill="white" />
       <path
-        d="M190 440L-10 810M258 440L68 810M322 440L146 810M330 560C326 760 318 900 300 1000M400 480C396 760 392 900 392 1000M470 560C466 800 462 1000 460 1100M612 560C620 800 616 1100 612 1360M690 430C700 700 690 1100 680 1360M765 430C775 600 770 700 752 760M835 470C850 600 850 680 838 760"
-        stroke="white"
-        strokeWidth="34"
+        d="M330 440C318 600 312 760 312 1000M392 440C384 640 380 840 380 1100M452 440C448 700 444 900 444 1100M632 440C640 760 640 1060 632 1360M690 440C694 700 690 1060 680 1360M786 440C776 560 772 660 768 760"
+        stroke="black"
+        strokeWidth="15"
       />
       <path
-        d="M224 440L28 810M290 440L107 810M362 440L222 790M364 500C364 700 358 900 346 1000M436 520C432 760 428 900 426 1050M652 500C660 800 654 1100 646 1360M728 430C738 700 728 1100 716 1360M801 440C813 600 810 700 796 760"
-        stroke="white"
-        strokeWidth="7"
+        d="M354 440C342 600 336 760 336 1000M416 440C408 640 404 840 404 1100M476 440C472 700 468 900 468 1100M656 440C664 760 664 1060 656 1360M810 440C804 560 802 660 800 760"
+        stroke="black"
+        strokeWidth="6"
       />
-      <path d="M508 560H580V1360H500Z" fill="white" />
-      <path d="M508 560L500 1360M580 560V1360" stroke="black" strokeWidth="7" />
+      <path
+        d="M508 560L500 1360M580 560V1360M742 440C726 560 726 660 727 760"
+        stroke="black"
+        strokeWidth="9"
+      />
     </g>
+    {/* Sleeve */}
+    <g clipPath="url(#avatar-sleeve)">
+      <path d="M60 440H320V780H60Z" fill="white" />
+      <path
+        d="M262 440C200 520 150 610 118 720M300 480C250 560 214 650 196 770"
+        stroke="black"
+        strokeWidth="15"
+      />
+      <path
+        d="M286 440C226 520 174 610 142 730M310 540C270 610 240 680 222 770"
+        stroke="black"
+        strokeWidth="6"
+      />
+    </g>
+    {/* The bit of shirt behind his elbow */}
+    <path
+      d="M102 993L168 1009L118 1100L74 1200L42 1300L52 1200L70 1100Z"
+      fill="white"
+    />
+    <path d="M132 1000C102 1080 78 1150 60 1225" {...line} strokeWidth="9" />
     {/* Open band collar */}
     <path
       d="M500 560L542 668L590 560Z"
@@ -128,7 +153,7 @@ const Face = () => (
     />
     {/* Full beard, with the moustache joined to it */}
     <path
-      fill={BEARD}
+      fill="black"
       d="M178 232C184 262 190 284 202 304C212 322 226 334 238 334C240 326 238 318 242 310C252 298 272 293 291 297C310 293 332 298 342 310C346 318 344 326 346 334C358 334 372 320 382 302C392 284 398 260 402 230C404 262 400 290 394 314C386 350 366 380 342 396C312 414 268 414 240 398C212 380 194 350 187 314C180 290 176 262 178 232Z"
     />
     {/* Big smile */}
@@ -140,14 +165,14 @@ const Face = () => (
       strokeLinejoin="round"
     />
     <path
-      d="M292 326V351M273 326L275 350M311 326L309 350M257 322L261 342M327 322L323 342"
-      stroke="#9CA3AF"
+      d="M292 326V351M269 325L272 349M315 325L312 349"
+      stroke="black"
       strokeWidth="2"
     />
     <path
       d="M274 365C284 369 300 369 310 365"
       {...line}
-      stroke="#CC8379"
+      stroke="white"
       strokeWidth="7"
     />
     {/* Nose */}
@@ -156,8 +181,6 @@ const Face = () => (
       {...line}
       strokeWidth="6"
     />
-    {/* Lenses sit behind the eyes so the eyes stay crisp */}
-    <path d={LENSES} fill="white" fillOpacity="0.25" />
     {/* Thick, straight eyebrows */}
     <path
       fill="black"
@@ -181,23 +204,54 @@ const Face = () => (
         <ellipse className={styles.eye} cx="348" cy="226" rx="10" ry="11" />
       </g>
     </g>
-    {/* Thin gold aviators, with the double bridge */}
-    <path d={LENSES} {...line} stroke={GOLD} strokeWidth="5" />
+    {/* Thin aviators, with the double bridge */}
+    <path d={LENSES} {...line} stroke={FRAMES} strokeWidth="5" />
     <path
-      d="M268 199H316M282 224C286 215 298 215 302 224M187 212L174 208M396 212L400 210"
+      d="M268 199H316M282 224C286 215 298 215 302 224M187 212L181 210M396 212L400 210"
       {...line}
-      stroke={GOLD}
+      stroke={FRAMES}
       strokeWidth="5"
     />
-    {/* Short at the sides, tall and textured on top */}
+    {/* Sides, fading from black down to skin above the ears */}
+    <linearGradient
+      id="avatar-fade"
+      gradientUnits="userSpaceOnUse"
+      x1="0"
+      y1="112"
+      x2="0"
+      y2="222"
+    >
+      <stop offset="0" />
+      <stop offset="0.28" stopOpacity="1" />
+      <stop offset="1" stopOpacity="0.12" />
+    </linearGradient>
+    {[SKIN, "url(#avatar-fade)"].map((fill) => (
+      <path
+        key={fill}
+        fill={fill}
+        d="M168 104C166 140 169 190 178 238C181 222 184 206 185 190C187 164 190 146 195 128L185 112ZM407 104C411 140 410 190 401 236C398 218 396 202 394 186C391 162 386 140 374 116Z"
+      />
+    ))}
+    <path
+      d="M168 120C167 160 171 200 180 246M407 120C410 160 408 200 400 244"
+      {...line}
+      strokeWidth="7"
+    />
+    {/* Short on top, parted and combed over to one side */}
     <path
       fill="black"
-      d="M178 236C172 212 166 184 163 158C156 142 156 122 164 108C156 92 164 72 180 66C178 46 196 30 216 32C222 14 246 4 264 12C276 -4 302 -6 316 6C334 -2 356 6 364 20C384 20 400 36 400 54C416 62 422 82 414 98C422 116 418 142 411 158C410 186 406 212 401 234C397 208 394 182 388 160C386 144 382 132 374 120C366 122 356 116 352 106C342 112 328 108 322 99C310 106 296 104 288 96C276 106 260 106 250 99C240 110 224 112 212 110C198 124 190 142 188 160C186 176 185 190 184 204Z"
+      d="M167 132C163 108 168 84 184 70C196 50 220 37 244 36C280 23 330 25 358 40C386 52 404 76 408 98C411 110 410 122 407 132C400 124 392 118 382 118C366 120 344 112 322 110C290 108 250 114 218 98C207 106 200 118 194 134C186 128 176 126 167 132Z"
     />
     <path
-      d="M184 92C190 66 212 50 236 48M226 84C232 54 258 36 288 38M276 78C286 52 312 40 338 46M330 78C344 62 364 58 382 68M364 96C376 88 390 90 398 102"
+      d="M218 98C218 82 224 66 236 54"
       {...line}
-      stroke="#6B6560"
+      stroke={SKIN}
+      strokeWidth="5"
+    />
+    <path
+      d="M238 88C262 64 306 54 344 64M254 98C286 78 334 74 372 90M262 62C286 50 314 46 338 50"
+      {...line}
+      stroke="white"
       strokeWidth="4"
     />
   </g>
@@ -214,7 +268,7 @@ const Watch = () => (
     <path
       d="M384 929L348 1034"
       {...line}
-      stroke="#8B4A24"
+      stroke="black"
       strokeWidth="32"
       strokeLinecap="butt"
     />
@@ -222,7 +276,7 @@ const Watch = () => (
       cx="367"
       cy="980"
       r="29"
-      fill="#FFFBEB"
+      fill="white"
       stroke="black"
       strokeWidth="11"
     />
@@ -233,11 +287,11 @@ const Watch = () => (
 const Guitar = () => (
   // Drawn flat with the strings along y = 0, then tilted up into his lap.
   <g transform="translate(440 1175) rotate(-22)">
-    <path d="M190 -24H640V24H190Z" {...line} fill="#92400E" />
+    <path d="M190 -24H640V24H190Z" {...line} fill="white" />
     <path
       d="M632 -24L660 -44L776 -38Q790 0 776 38L660 44L632 24Z"
       {...line}
-      fill="#FDE68A"
+      fill="white"
     />
     {[676, 712, 748].map((x) => (
       <path key={x} d={`M${x} -42V-62M${x} 42V62`} {...line} />
@@ -245,7 +299,7 @@ const Guitar = () => (
     <path
       d="M-100 -178C-20 -178 10 -112 58 -112C100 -112 110 -138 158 -138C226 -138 256 -74 256 0C256 74 226 138 158 138C110 138 100 112 58 112C10 112 -20 178 -100 178C-206 178 -272 96 -272 0C-272 -96 -206 -178 -100 -178Z"
       {...line}
-      fill="#FDE68A"
+      fill="white"
     />
     <circle cx="128" r="50" fill="black" />
     <path d="M-150 -52V52" {...line} strokeWidth="22" />
@@ -327,8 +381,11 @@ export default function LivingAvatar({ className = "" }) {
               d="M741 749L780 727L846 709H900L940 1284L800 1303L756 1307L713 1302L728 1260V1235L720 1150L722 1090L736 840L739 800Z"
             />
           </mask>
-          <clipPath id="avatar-shirt">
-            <path d="M388 468C330 470 290 482 250 504C190 540 130 612 88 684L240 744L240 790L262 812L480 972L560 1046C590 1100 604 1160 604 1325C650 1326 684 1318 704 1292C714 1270 712 1220 706 1150L710 1020L726 742L838 694C826 620 814 560 800 512C780 466 740 448 650 446L630 560H430Z" />
+          <clipPath id="avatar-torso">
+            <path d="M306 470L388 468L430 560H630L650 446C740 448 780 466 800 512C814 560 826 620 838 694L726 742L710 1020L706 1150C712 1220 714 1270 704 1292C684 1318 650 1326 604 1325C604 1160 590 1100 560 1046L480 972L250 806C240 790 264 772 264 752C264 650 276 560 306 470Z" />
+          </clipPath>
+          <clipPath id="avatar-sleeve">
+            <path d="M292 476C200 500 132 600 86 684C140 698 196 720 246 750C250 650 264 560 292 476Z" />
           </clipPath>
           <clipPath id="avatar-forearm">
             <path d="M240 860L330 890L472 1000L540 1065L566 1110H432L430 1068L410 1061L240 1014Z" />
@@ -381,10 +438,8 @@ export default function LivingAvatar({ className = "" }) {
               fill="white"
               d="M150 1225H240V1262H150ZM420 1290H600V1372H420Z"
             />
-            <path
-              fill="black"
-              d="M440 1040L480 1005L604 1100V1341C540 1345 480 1330 440 1300Z"
-            />
+            <path fill="white" d="M440 1040L480 1005L612 1100V1330H440Z" />
+            <path d="M440 1333H618" {...line} strokeWidth="14" />
             <path d="M472 1336L486 1374" {...line} strokeWidth="14" />
             <path
               d="M718 1309C760 1319 800 1312 850 1301C890 1294 920 1292 950 1289"
