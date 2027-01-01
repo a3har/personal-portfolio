@@ -3,7 +3,7 @@ const fs = require("fs");
 const globby = require("globby");
 const prettier = require("prettier");
 
-(async () => {
+module.exports = async function generateSitemap(domain) {
   const prettierConfig = await prettier.resolveConfig("./.prettierrc.js");
   const pages = await globby([
     "pages/*.js",
@@ -26,7 +26,7 @@ const prettier = require("prettier");
 
                 return `
                         <url>
-                            <loc>${`https://a3har.com${route}`}</loc>
+                            <loc>${`https://${domain}${route}`}</loc>
                         </url>
                     `;
               })
@@ -41,4 +41,9 @@ const prettier = require("prettier");
 
   // eslint-disable-next-line no-sync
   fs.writeFileSync("public/sitemap.xml", formatted);
-})();
+  // eslint-disable-next-line no-sync
+  fs.writeFileSync(
+    "public/robots.txt",
+    `User-agent: *\nSitemap: https://${domain}/sitemap.xml\n`
+  );
+};

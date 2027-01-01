@@ -31,7 +31,6 @@ export default function Home() {
     <Container
       title={AppConfig.TITLE}
       description={AppConfig.DESCRIPTION}
-      image="/avatar.jpg"
     >
       <div className="flex flex-col items-start justify-center max-w-2xl mx-auto mb-16">
         <div className="flex flex-row justify-center w-full mb-8">
@@ -115,7 +114,7 @@ export default function Home() {
           </a>
         </Link>
         <Timeline />
-        {/* <Contact /> */}
+        <Contact />
       </div>
     </Container>
   )

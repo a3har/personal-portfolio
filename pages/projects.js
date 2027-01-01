@@ -19,7 +19,6 @@ export default function projects() {
     <Container
       title={`Projects – ${NAME}`}
       description="Projects I've built and designed, each with a small piece you can try."
-      image="/avatar.jpg"
     >
       <div className="flex flex-col items-start justify-center w-full max-w-2xl mx-auto mb-16">
         <h1 className="mb-4 text-3xl font-bold tracking-tight text-black md:text-5xl dark:text-white">
