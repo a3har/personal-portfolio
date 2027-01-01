@@ -285,10 +285,47 @@ export default function Timeline() {
       </h3>
       <Year>2026</Year>
       <span className="mb-2 text-gray-700 dark:text-gray-400">
-        Outmarket hits an inflection point with explosive growth and raises
-        Series A.
+        Outmarket hits an inflection point with explosive growth, raising Series
+        A and then a Series B four months later.
       </span>
       <ul>
+        <Step
+          title={
+            <div>
+              <a
+                className="px-1 text-yellow-500"
+                href="https://outmarket.ai"
+                target="_blank"
+              >
+                Outmarket AI
+              </a>{" "}
+              raises{" "}
+              <a
+                className="px-1 text-yellow-500"
+                href="https://outmarket.ai/blog/outmarket-raises-34.5-million-series-b-four-months-after-our-series-a"
+                target="_blank"
+              >
+                $34.5M in Series B
+              </a>{" "}
+              led by SignalFire 💰
+            </div>
+          }
+        >
+          <span className="flex flex-row items-start justify-start">
+            <span className="pr-2">🔸</span>{" "}
+            <span>
+              Four months after Series A, agencies adopted Outmarket fast enough
+              that we raised again to build with them.
+            </span>
+          </span>
+          <span className="flex flex-row items-start justify-start">
+            <span className="pr-2">🔸</span>{" "}
+            <span>
+              More than 300 agencies and 10,000 users, including more than a
+              quarter of the top 100 US brokers.
+            </span>
+          </span>
+        </Step>
         <Step
           title={
             <div>
