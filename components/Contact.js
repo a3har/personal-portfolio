@@ -11,9 +11,9 @@ export default function Contact() {
       </p>
       <a
         href={`mailto:${Social.EMAIL_ID}?subject=Hi%20from%20your%20portfolio`}
-        className="block w-full px-4 py-2 mt-4 font-bold text-center text-gray-900 break-words bg-green-400 rounded dark:bg-green-400 dark:text-gray-900"
+        className="block w-full px-4 py-2 mt-4 font-bold text-center text-gray-900 bg-green-400 rounded dark:bg-green-400 dark:text-gray-900"
       >
-        {Social.EMAIL_ID}
+        Email me
       </a>
     </div>
   )
