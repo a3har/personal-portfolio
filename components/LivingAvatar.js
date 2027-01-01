@@ -2,16 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import useSWR from "swr"
 
 import fetcher from "@/lib/fetcher"
-import {
-  BEARD,
-  BODY_FILL,
-  BODY_LINES,
-  FACE_DETAILS,
-  FACE_FILL,
-  GLASSES,
-  HEAD_LINES,
-  SMILING_EYES,
-} from "@/components/avatarPaths"
+import { BODY_FILL, BODY_LINES } from "@/components/avatarPaths"
 import styles from "@/styles/LivingAvatar.module.css"
 
 // How long the eyes stay open after the cursor stops moving.
@@ -63,6 +54,96 @@ const line = {
 }
 
 const FRET_ARM = "M804 690C812 880 826 1010 852 1110C880 1210 934 1190 952 1010"
+
+const SKIN = "#C68E67"
+
+// Neck, front arm with hand, and the arm he leans on. The edges sit under the
+// black lines of the drawing.
+const SKIN_AREAS =
+  "M474 396L440 432L388 476L425 550L537 580L622 555L634 470V432L600 400Z" +
+  "M75 695L160 690L262 750L230 795L480 985L555 1050L602 1130V1325L570 1345L556 1335L540 1356L520 1322L497 1343L474 1322L452 1343L436 1340L432 1300L436 1060L410 1050L100 965L40 930L18 880L30 830Z" +
+  "M739 745L780 700L850 680L880 870L895 1050L910 1293L808 1305L800 1200L738 800Z"
+
+const Face = () => (
+  <>
+    {/* Ears */}
+    <path
+      d="M396 262C378 246 356 258 357 290C358 322 374 350 400 352ZM680 262C700 246 720 258 719 290C718 322 702 350 678 352Z"
+      {...line}
+      fill={SKIN}
+    />
+    <path
+      d="M374 282C384 284 390 296 390 312M708 284C700 284 696 292 696 302"
+      {...line}
+      strokeWidth="11"
+    />
+    {/* Face */}
+    <path
+      d="M420 50H660C704 120 704 270 680 330C660 400 610 436 547 436C480 436 418 400 402 330C388 270 386 120 420 50Z"
+      fill={SKIN}
+    />
+    {/* Beard, with the moustache joined to it */}
+    <path
+      fill="black"
+      d="M386 244C396 250 400 262 404 284C410 322 428 340 448 334C458 326 462 312 472 302C490 284 520 280 547 290C574 280 604 284 622 302C632 312 636 326 646 334C666 340 682 322 688 284C690 262 694 250 702 244C702 310 696 352 674 390C646 436 600 455 547 455C494 455 446 436 416 390C392 352 386 310 386 244Z"
+    />
+    {/* Smile */}
+    <path
+      d="M474 314C504 322 590 322 620 314C614 352 588 372 547 372C506 372 480 352 474 314Z"
+      fill="white"
+      stroke="black"
+      strokeWidth="10"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M516 394C534 402 560 402 578 394"
+      {...line}
+      stroke={SKIN}
+      strokeWidth="9"
+    />
+    <path
+      d="M547 320V370M512 320L516 358M582 320L578 358"
+      stroke="black"
+      strokeWidth="4"
+    />
+    {/* Nose */}
+    <path
+      d="M528 236C518 256 522 270 540 269C548 269 556 269 562 266"
+      {...line}
+      strokeWidth="12"
+    />
+    {/* Hair, swept to one side */}
+    <path
+      fill="black"
+      d="M388 258C366 222 356 170 364 124C368 88 388 66 414 52C424 30 450 22 470 26C500 2 556 -2 590 14C612 8 640 22 650 38C676 42 690 64 688 82C704 94 708 114 702 130C712 150 710 168 706 180C710 210 706 236 700 258C688 232 688 200 682 172C676 146 666 128 652 112C644 100 632 92 622 88L628 104C606 88 580 84 556 90L560 104C540 96 516 100 500 110C476 124 452 126 436 120C416 134 406 152 402 176C398 204 400 232 388 258Z"
+    />
+    {/* Eyebrows */}
+    <path
+      d="M436 166C454 150 482 148 508 156M586 156C610 148 640 148 656 164"
+      {...line}
+      strokeWidth="15"
+    />
+    {/* Eyes */}
+    <path
+      className={styles.smilingEyes}
+      d="M454 222C464 202 492 202 502 222M592 222C602 202 630 202 640 222"
+      {...line}
+      strokeWidth="14"
+    />
+    <g className={styles.openEyes} fill="black">
+      <g className={styles.blink}>
+        <ellipse className={styles.eye} cx="478" cy="214" rx="14" ry="18" />
+        <ellipse className={styles.eye} cx="616" cy="214" rx="14" ry="18" />
+      </g>
+    </g>
+    {/* Glasses */}
+    <path
+      d="M436 178H506C520 178 526 186 524 200L518 232C514 250 506 256 490 256H456C438 256 430 248 428 230L424 196C422 184 426 178 436 178ZM588 178H658C668 178 672 184 670 196L666 230C664 248 656 256 638 256H604C588 256 580 250 576 232L570 200C568 186 574 178 588 178ZM524 194C536 186 558 186 570 194M424 190L390 184M670 190L704 184"
+      {...line}
+      strokeWidth="10"
+    />
+  </>
+)
 
 const Guitar = () => (
   // Drawn flat with the strings along y = 0, then tilted up into his lap.
@@ -177,7 +258,7 @@ export default function LivingAvatar({ className = "" }) {
             <path
               d={FRET_ARM}
               {...line}
-              stroke="white"
+              stroke={SKIN}
               strokeWidth="90"
               strokeLinecap="butt"
             />
@@ -185,18 +266,18 @@ export default function LivingAvatar({ className = "" }) {
         )}
 
         <g mask={isPlaying ? "url(#avatar-no-arm)" : undefined}>
-          <path
-            id="avatar-body-fill"
-            fill="white"
-            fillRule="evenodd"
-            d={BODY_FILL}
-          />
+          <g id="avatar-body-fill">
+            <path fill="white" fillRule="evenodd" d={BODY_FILL} />
+            <path fill={SKIN} d={SKIN_AREAS} />
+          </g>
           <path
             id="avatar-body-lines"
             fill="black"
             fillRule="evenodd"
             d={BODY_LINES}
           />
+          {/* Covers a stray line that the old beard used to hide. */}
+          <path fill={SKIN} d="M560 420H631C633 440 632 460 629 482H560Z" />
         </g>
 
         {isPlaying && (
@@ -221,7 +302,7 @@ export default function LivingAvatar({ className = "" }) {
               <path
                 d="M905 1020C890 985 896 950 912 938C922 930 934 938 936 950C938 930 960 922 966 942C972 922 992 920 998 938C1010 926 1026 936 1024 956C1022 990 1010 1020 990 1036C965 1052 925 1050 905 1020Z"
                 {...line}
-                fill="white"
+                fill={SKIN}
               />
               <path
                 d="M936 950L944 985M966 942L972 975M998 938L1000 966"
@@ -238,7 +319,7 @@ export default function LivingAvatar({ className = "" }) {
               <path
                 d="M442 1050C430 1110 445 1140 439 1190C432 1250 426 1300 437 1338C447 1354 467 1325 474 1290L486 1230L482 1300C480 1350 512 1350 518 1300L530 1242L526 1310C528 1368 555 1365 556 1310L563 1246L565 1315C568 1350 584 1342 586 1310C592 1230 592 1140 545 1074"
                 {...line}
-                fill="white"
+                fill={SKIN}
               />
             </g>
           </g>
@@ -246,34 +327,7 @@ export default function LivingAvatar({ className = "" }) {
 
         <g className={styles.nod}>
           <g className={styles.head}>
-            <path fill="white" fillRule="evenodd" d={FACE_FILL} />
-            <path fill="black" fillRule="evenodd" d={HEAD_LINES} />
-            <path fill="black" fillRule="evenodd" d={FACE_DETAILS} />
-            <path
-              className={styles.smilingEyes}
-              fill="black"
-              d={SMILING_EYES}
-            />
-            <g className={styles.openEyes} fill="black">
-              <g className={styles.blink}>
-                <ellipse
-                  className={styles.leftEye}
-                  cx="546"
-                  cy="262"
-                  rx="15"
-                  ry="20"
-                />
-                <ellipse
-                  className={styles.rightEye}
-                  cx="671"
-                  cy="260"
-                  rx="12"
-                  ry="18"
-                />
-              </g>
-            </g>
-            <path fill="black" fillRule="evenodd" d={BEARD} />
-            <path fill="black" fillRule="evenodd" d={GLASSES} />
+            <Face />
           </g>
         </g>
 
