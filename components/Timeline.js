@@ -292,6 +292,25 @@ export default function Timeline() {
         <Step
           title={
             <div>
+              Helped launch{" "}
+              <a
+                className="px-1 text-yellow-500"
+                href="https://outmarket.ai/blog/meet-outmarket-lite-an-ai-jump-start-for-any-agency"
+                target="_blank"
+              >
+                Outmarket Lite
+              </a>{" "}
+              🚀
+            </div>
+          }
+        >
+          Opened up a fully self-serve version of the app so agencies can sign
+          up directly from the website, when getting started used to be a
+          manual effort. Nobody else in this space does that.
+        </Step>
+        <Step
+          title={
+            <div>
               <a
                 className="px-1 text-yellow-500"
                 href="https://outmarket.ai"
