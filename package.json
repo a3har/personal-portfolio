@@ -18,7 +18,7 @@
     "url": "git+https://github.com/a3har/personal-portfolio.git"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=20.9.0 <25"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",
