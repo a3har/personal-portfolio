@@ -17,6 +17,7 @@ import { LinkPreview } from "@/components/LinkPreview"
 import { StaticLinkPreview } from "@/components/StaticLinkPreview"
 import * as AppConfig from "constants/app"
 import Icons from "@/components/Icons"
+import LivingAvatar from "@/components/LivingAvatar"
 
 export default function Home() {
   const [colors, setColors] = useState([])
@@ -34,7 +35,7 @@ export default function Home() {
     >
       <div className="flex flex-col items-start justify-center max-w-2xl mx-auto mb-16">
         <div className="flex flex-row justify-center w-full mb-8">
-          <Icons.NotionAvatar className="w-56 " />
+          <LivingAvatar className="w-56" />
         </div>
         <RoughNotationGroup show={isFontReady}>
           <h1 className="mb-4 text-3xl font-bold tracking-tight text-black md:text-5xl dark:text-white">
