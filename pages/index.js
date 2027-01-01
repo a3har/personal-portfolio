@@ -4,6 +4,7 @@ import BlogPost from "@/components/BlogPost"
 import ProjectCard from "@/components/ProjectCard"
 import Timeline from "@/components/Timeline"
 import Contact from "@/components/Contact"
+import ContactButtons from "@/components/ContactButtons"
 
 import { LIGHT_COLORS } from "@/lib/constants"
 
@@ -30,7 +31,6 @@ export default function Home() {
     <Container
       title={AppConfig.TITLE}
       description={AppConfig.DESCRIPTION}
-      image="/avatar.jpg"
     >
       <div className="flex flex-col items-start justify-center max-w-2xl mx-auto mb-16">
         <div className="flex flex-row justify-center w-full mb-8">
@@ -62,6 +62,7 @@ export default function Home() {
             </span>
           </h2>
         </RoughNotationGroup>
+        <ContactButtons />
         <h3 className="mt-8 mb-4 text-2xl font-bold tracking-tight text-black md:text-4xl dark:text-white">
           Projects
         </h3>
