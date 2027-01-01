@@ -1,0 +1,393 @@
+/* The toys are drawn like the homepage illustration: black ink on white,
+   sitting on the highlighter colours. They look the same in dark mode. */
+.stage {
+  padding: 24px;
+  border-radius: 12px;
+  color: #111827;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.stage button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+.stage button:focus-visible,
+.scanner:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+.button {
+  background: #fff;
+}
+.button:hover {
+  background: #f3f4f6;
+}
+.buttonOn,
+.primary {
+  background: #000;
+  color: #fff;
+}
+.primary:hover {
+  background: #374151;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.label {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.hint {
+  margin: 12px 0;
+  color: #4b5563;
+}
+.caption {
+  margin-top: 16px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 24px;
+}
+.actions .caption {
+  margin: 0;
+}
+
+/* Checkout */
+.card {
+  border: 2.5px solid #000;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+.shipping {
+  padding: 16px 20px 0;
+  border-bottom: 2.5px solid #000;
+}
+.road {
+  position: relative;
+  height: 36px;
+  margin-top: 6px;
+}
+.truck {
+  position: absolute;
+  bottom: -2px;
+  transition: left 0.7s cubic-bezier(0.3, 1.3, 0.6, 1);
+}
+.checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+.checkout > div {
+  padding: 20px;
+}
+.offers li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.art {
+  flex: none;
+  width: 44px;
+}
+.checkout .summary {
+  border-left: 2.5px solid #000;
+}
+.row,
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+.total {
+  margin: 8px 0 16px;
+  padding-top: 10px;
+  border-top: 2px solid #000;
+  font-size: 20px;
+  font-weight: 700;
+}
+.summary .primary {
+  width: 100%;
+}
+
+/* Lab report */
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+}
+.paper {
+  position: relative;
+  height: 430px;
+  border: 2.5px solid #000;
+  background: #fff;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  transform: rotate(-1.5deg);
+}
+.letterhead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 14px;
+  font-size: 12px;
+  color: #4b5563;
+}
+.letterhead strong {
+  font-size: 15px;
+  color: #111827;
+}
+.columns,
+.printed {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  align-items: center;
+  height: 7.5%;
+  padding: 0 6px;
+  border: 2px solid transparent;
+}
+.columns {
+  top: 25%;
+  border-bottom: 1px dashed #6b7280;
+  font-size: 12px;
+}
+.boxed {
+  border-color: #e11d48;
+  background: #fff1f2;
+}
+.stamp {
+  position: absolute;
+  right: 18px;
+  bottom: 52px;
+  padding: 2px 8px;
+  border: 2px solid #6b7280;
+  border-radius: 4px;
+  color: #6b7280;
+  font-weight: 700;
+  transform: rotate(-9deg);
+}
+.smallprint {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 8px;
+  font-size: 11px;
+  color: #6b7280;
+}
+.scanner {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  height: 44px;
+  margin-top: -22px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.scanner:active {
+  cursor: grabbing;
+}
+.scanner::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: #e11d48;
+}
+.grip {
+  position: absolute;
+  top: 9px;
+  right: 0;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #e11d48;
+  color: #fff;
+  font: 600 13px/20px Inter, sans-serif;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.readings li {
+  height: 64px;
+  margin-bottom: 9px;
+  border-radius: 8px;
+}
+.reading {
+  padding: 8px 12px;
+  border: 2px solid #000;
+  background: #fff;
+  animation: land 0.25s ease-out;
+}
+.reading p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.waiting {
+  border: 2px dashed rgba(0, 0, 0, 0.3);
+}
+.range {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    #e5e7eb 33%,
+    #6b7280 33%,
+    #6b7280 67%,
+    #e5e7eb 67%
+  );
+}
+.range i {
+  position: absolute;
+  top: -4px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 0 1px #000;
+}
+.flagged {
+  font-weight: 700;
+  color: #be123c;
+}
+.json {
+  height: 365px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow: auto;
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+/* Policy */
+.questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.answer {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 20px 0;
+}
+.answer strong {
+  flex: none;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.answer span {
+  white-space: nowrap;
+}
+.policy {
+  padding: 20px 24px;
+  border: 2.5px solid #000;
+  background: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.policy p + p {
+  margin-top: 12px;
+}
+.clause,
+.clauseOn {
+  transition: color 0.3s;
+}
+.clause {
+  color: #6b7280;
+}
+.mark,
+.markOn {
+  color: inherit;
+  background: linear-gradient(#fde047, #fde047) no-repeat 0 60% / 0 88%;
+}
+.markOn {
+  background-size: 100% 88%;
+  transition: background-size 0.7s ease-out;
+}
+
+/* Guitar */
+.guitar {
+  position: relative;
+  margin-bottom: 20px;
+  border: 2.5px solid #000;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.guitar svg {
+  width: 100%;
+  height: auto;
+}
+/* Only this part catches touches, so a phone can still scroll past */
+.strumZone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48%;
+  right: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    margin: 0 -16px;
+    padding: 16px;
+  }
+  .checkout,
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .checkout .summary {
+    border-left: 0;
+    border-top: 2.5px solid #000;
+  }
+  .paper {
+    margin: 0 8px;
+  }
+  .answer {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

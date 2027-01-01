@@ -46,7 +46,11 @@ export default function Home() {
 
           <h2 className="mt-4 mb-16 font-light leading-loose tracking-wide text-gray-600 dark:text-gray-400">
             <span className="pr-1">
-              I’m a craftsman building fun experiences for the web. I work at
+              I’m a craftsman building{" "}
+              <Link href="/playground">
+                <a className="underline">fun experiences</a>
+              </Link>{" "}
+              for the web. I work at
             </span>
             <a className="pr-1 font-bold" href="https://outmarket.ai">
               Outmarket AI
