@@ -70,7 +70,7 @@ export default function Home() {
           description="Platform that derives insights from Insurance data to help Insurance companies make better decisions."
           href="https://outmarket.ai/"
           Icon={Icons.Outmarket}
-          tags={["Flutter", "Postgres", "LLM", "AI"]}
+          tags={["Next.js", "React", "Postgres", "LLM", "AI"]}
         />
         <ProjectCard
           title="Checkout Sections & Upsell AI"
