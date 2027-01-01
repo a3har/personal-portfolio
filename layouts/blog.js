@@ -12,7 +12,7 @@ export default function BlogLayout({ children, frontMatter }) {
     <Container
       title={`${frontMatter.title} – ${NAME}`}
       description={frontMatter.summary}
-      image={`https://manuarora.in${frontMatter.image}`}
+      image={frontMatter.image}
       date={new Date(frontMatter.publishedAt).toISOString()}
       type="article"
     >
