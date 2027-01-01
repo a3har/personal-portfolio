@@ -125,9 +125,9 @@ const Photo = ({ src, alt, tilt }) => (
       <Image
         src={src}
         alt={alt}
-        layout="fill"
-        objectFit="cover"
+        fill
         sizes="384px"
+        style={{ objectFit: "cover" }}
       />
     </div>
   </div>

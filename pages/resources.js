@@ -8,8 +8,7 @@ export default function Snippets({ snippets }) {
   return (
     <Container
       title={`Resources – ${NAME}`}
-      description="Helpful websites that I've been using for years that have helped me in developing
-      applications and much more"
+      description="Helpful websites that I've been using for years that have helped me in developing applications and much more"
     >
       <div className="flex flex-col items-start justify-center max-w-2xl mx-auto mb-16">
         <h1 className="mb-4 text-3xl font-bold tracking-tight text-black md:text-5xl dark:text-white">

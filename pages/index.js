@@ -17,6 +17,7 @@ import { LinkPreview } from "@/components/LinkPreview"
 import { StaticLinkPreview } from "@/components/StaticLinkPreview"
 import * as AppConfig from "constants/app"
 import Icons from "@/components/Icons"
+import LivingAvatar from "@/components/LivingAvatar"
 
 export default function Home() {
   const [colors, setColors] = useState([])
@@ -30,11 +31,10 @@ export default function Home() {
     <Container
       title={AppConfig.TITLE}
       description={AppConfig.DESCRIPTION}
-      image="/avatar.jpg"
     >
       <div className="flex flex-col items-start justify-center max-w-2xl mx-auto mb-16">
         <div className="flex flex-row justify-center w-full mb-8">
-          <Icons.NotionAvatar className="w-56 " />
+          <LivingAvatar className="w-56" />
         </div>
         <RoughNotationGroup show={isFontReady}>
           <h1 className="mb-4 text-3xl font-bold tracking-tight text-black md:text-5xl dark:text-white">
@@ -46,7 +46,11 @@ export default function Home() {
 
           <h2 className="mt-4 mb-16 font-light leading-loose tracking-wide text-gray-600 dark:text-gray-400">
             <span className="pr-1">
-              I’m a craftsman building fun experiences for the web. I work at
+              I’m a craftsman building{" "}
+              <Link href="/projects" className="underline">
+                fun experiences
+              </Link>{" "}
+              for the web. I work at
             </span>
             <a className="pr-1 font-bold" href="https://outmarket.ai">
               Outmarket AI
@@ -87,30 +91,29 @@ export default function Home() {
           tags={["React", "Django", "Shopify"]}
         />
 
-        <Link href="/projects">
-          <a
-            type="button"
-            className="flex items-center px-4 py-2 mx-auto my-4 text-sm font-medium text-gray-900 rounded-md dark:text-gray-100"
+        <Link
+          href="/projects"
+          type="button"
+          className="flex items-center px-4 py-2 mx-auto my-4 text-sm font-medium text-gray-900 rounded-md dark:text-gray-100"
+        >
+          See More
+          <svg
+            className="w-4 h-4 ml-1"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
           >
-            See More
-            <svg
-              className="w-4 h-4 ml-1"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
-          </a>
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 9l-7 7-7-7"
+            />
+          </svg>
         </Link>
         <Timeline />
-        {/* <Contact /> */}
+        <Contact />
       </div>
     </Container>
   )
