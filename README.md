@@ -12,9 +12,7 @@ The application is built with **Next.js/React/MDX**
 
 ## Overview
 
-- `pages/api/*` - API routes. The Spotify ones feed the [`Now`](https://a3har.com/now) page. Contains Twitter, Spotify, and Google Analytics APIs.
-
-- `data/now.js` - what the [Now](https://a3har.com/now) page says. Edit this file to update it.
+- `pages/api/*` - API routes for the [`Dashboard`](https://a3har.com/dashboard). Contains Twitter, Spotify, and Google Analytics APIs.
 
 - `pages/resources` - [Resources](https://a3har.com/resources) page
 

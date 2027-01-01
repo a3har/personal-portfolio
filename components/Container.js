@@ -97,8 +97,10 @@ export default function Container(props) {
             <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">Blog</a>
           </NextLink>
 
-          <NextLink href="/now">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">Now</a>
+          <NextLink href="/dashboard">
+            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">
+              Dashboard
+            </a>
           </NextLink>
           {/* <NextLink href="/snippets">
             <a className="hidden p-1 text-gray-900 sm:p-4 md:inline dark:text-gray-100">

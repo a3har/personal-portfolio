@@ -1,7 +1,4 @@
 module.exports = {
-  async redirects() {
-    return [{ source: "/dashboard", destination: "/now", permanent: true }];
-  },
   images: {
     domains: [
       "i.scdn.co", // Spotify Album Art

@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { useRouter } from "next/router"
 import NowPlaying from "@/components/NowPlaying"
 
 import * as Social from "constants/social"
@@ -16,12 +15,9 @@ const ExternalLink = ({ href, children }) => (
 )
 
 export default function Footer() {
-  const { pathname } = useRouter()
-
   return (
     <footer className="flex flex-col items-start justify-center w-full max-w-2xl mx-auto mb-8">
-      {/* /now already shows the current song in its Listening section */}
-      {pathname !== "/now" && <NowPlaying />}
+      <NowPlaying />
       <hr className="w-full mb-8 border-gray-200 border-1 dark:border-gray-800" />
       <div className="grid w-full max-w-2xl grid-cols-1 gap-4 pb-16 sm:grid-cols-3">
         <div className="flex flex-col space-y-4">
@@ -31,8 +27,10 @@ export default function Footer() {
           <Link href="/blog">
             <a className="text-gray-500 transition hover:text-gray-600">Blog</a>
           </Link>
-          <Link href="/now">
-            <a className="text-gray-500 transition hover:text-gray-600">Now</a>
+          <Link href="/dashboard">
+            <a className="text-gray-500 transition hover:text-gray-600">
+              Dashboard
+            </a>
           </Link>
           <Link href="/projects">
             <a className="text-gray-500 transition hover:text-gray-600">
