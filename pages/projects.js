@@ -1,86 +1,143 @@
-import React from "react"
 import Container from "@/components/Container"
-import Link from "next/link"
-import ProjectCard from "@/components/ProjectCard"
-import Contact from "@/components/Contact"
-import { NAME } from "constants/app"
 import Icons from "@/components/Icons"
+import ProjectDemo from "@/components/projects/ProjectDemo"
+import InsuranceDemo from "@/components/projects/InsuranceDemo"
+import CheckoutDemo from "@/components/projects/CheckoutDemo"
+import RecommendationsDemo from "@/components/projects/RecommendationsDemo"
+import GatewayDemo from "@/components/projects/GatewayDemo"
+import PropertyDemo from "@/components/projects/PropertyDemo"
+import LabReportDemo from "@/components/projects/LabReportDemo"
+import FlashcardDemo from "@/components/projects/FlashcardDemo"
+import MenuDemo from "@/components/projects/MenuDemo"
+import { LIGHT_COLORS } from "@/lib/constants"
+import { NAME } from "constants/app"
+
+const [PURPLE, PINK, RED, YELLOW] = LIGHT_COLORS
 
 export default function projects() {
   return (
     <Container
       title={`Projects – ${NAME}`}
-      description="Projects that I've built from scratch, upcoming projects, learned from courses and projects that I'm proud of."
+      description="Projects I've built and designed, each with a small piece you can try."
       image="/avatar.jpg"
     >
-      <div className="flex flex-col items-start justify-center max-w-2xl mx-auto mb-16">
+      <div className="flex flex-col items-start justify-center w-full max-w-2xl mx-auto mb-16">
         <h1 className="mb-4 text-3xl font-bold tracking-tight text-black md:text-5xl dark:text-white">
           Projects
         </h1>
-        <h2 className="mb-16 prose text-gray-600 dark:text-gray-400">
-          I’ve developed commercial projects as well as hobby projects. All
-          projects are included (along with course related projects) here.
+        <h2 className="mb-16 leading-7 text-gray-600 dark:text-gray-400">
+          Work projects and hobby projects, each with a small piece you can try
+          right here. These are little demos with made-up data, not the real
+          products.
         </h2>
-        <h3 className="mb-4 text-2xl font-bold tracking-tight text-black md:text-4xl dark:text-white">
-          Full-Stack
-        </h3>
-        <ProjectCard
-          title="Zella AI: The AI Gateway"
-          description="Unified API Gateway for adding AI"
-          href="https://zella.ai/"
-          Icon={Icons.Zella}
-          tags={["Next", "Node", "LLM", "AI"]}
-        />
-        <ProjectCard
+
+        <ProjectDemo
+          title="Outmarket AI: AI for Insurance"
+          Icon={Icons.Outmarket}
+          tags={["Next.js", "React", "Postgres", "LLM", "AI"]}
+          color={PURPLE}
+          intro="Insurance agencies use it to get through their paperwork faster, from the first quote to the final policy. Renew this café’s insurance to try three of the jobs it does."
+          link={{ href: "https://outmarket.ai/", label: "Visit Outmarket AI" }}
+        >
+          <InsuranceDemo />
+        </ProjectDemo>
+
+        <ProjectDemo
           title="Checkout Sections & Upsell AI"
-          description="Checkout Customizations. Order & Shipping Upsell, Checkout Rules, Delivery & Payment Customizations"
-          href="https://apps.shopify.com/future-ai-custom-discounts"
           Icon={Icons.Checkout}
           tags={["React", "Node", "Shopify"]}
-        />
-        <ProjectCard
+          color={YELLOW}
+          intro="A Shopify app that adds offers and rules to the checkout. Add a few extras and watch what happens to the order."
+        >
+          <CheckoutDemo />
+        </ProjectDemo>
+
+        <ProjectDemo
           title="Glood Product Recommendations"
-          description="Boost Conversions & AoV by showing Personalized Product Recommendations, Upselling, Cross Selling."
-          href="https://apps.shopify.com/recommendation-kit"
           Icon={Icons.Glood}
           tags={["React", "Django", "Shopify"]}
-        />
+          color={PINK}
+          intro="A Shopify app that suggests products shoppers are likely to want next. Follow the suggestions and see where you end up."
+          link={{
+            href: "https://apps.shopify.com/recommendation-kit",
+            label: "See the app",
+          }}
+        >
+          <RecommendationsDemo />
+        </ProjectDemo>
 
-        <h3 className="mb-4 text-2xl font-bold tracking-tight text-black md:text-4xl dark:text-white">
-          Others
-        </h3>
+        <ProjectDemo
+          title="Zella AI: The AI Gateway"
+          Icon={Icons.Zella}
+          tags={["Next", "Node", "LLM", "AI"]}
+          color={RED}
+          intro="One way to talk to many AI models. Choose a company, send a message and watch where it goes."
+          link={{ href: "https://zella.ai/", label: "Visit Zella AI" }}
+        >
+          <GatewayDemo />
+        </ProjectDemo>
 
-        <ProjectCard
-          title="Rent Rover - UI Design"
-          description="A feature packed dashboard for landlords for tenant and property management."
-          href="https://www.figma.com/file/S9W24aZWF3jKfU2yx6MMWU/RentRover?type=design&node-id=0%3A1&mode=design&t=CHmTJ6zwZZcFBIOW-1"
+        <ProjectDemo
+          title="Rent Rover"
           Icon={Icons.RentRover}
-          tags={["React", "Frontend"]}
-        />
+          tags={["React", "Frontend", "UI Design"]}
+          color={PURPLE}
+          intro="A dashboard design that helps landlords keep track of tenants and rent. Tap the windows and try to light up the whole building."
+          link={{
+            href:
+              "https://www.figma.com/file/S9W24aZWF3jKfU2yx6MMWU/RentRover?type=design&node-id=0%3A1&mode=design&t=CHmTJ6zwZZcFBIOW-1",
+            label: "See the design",
+          }}
+        >
+          <PropertyDemo />
+        </ProjectDemo>
 
-        <ProjectCard
-          title="Lab Report Crawler - Machine Learning"
-          description="Machine Learning model that can detect the important parts of a medical lab report so that structured data can be extracted from it."
-          href="https://github.com/a3har/Lab_report_detector"
+        <ProjectDemo
+          title="Lab Report Crawler"
           Icon={Icons.MedicalReport}
           tags={["Machine Learning", "Detectron", "Colab"]}
-        />
+          color={PINK}
+          intro="A model I trained to find the useful parts of a printed lab report. Drag the red line down the page to see the idea."
+          link={{
+            href: "https://github.com/a3har/Lab_report_detector",
+            label: "See the code",
+          }}
+        >
+          <LabReportDemo />
+        </ProjectDemo>
 
-        <ProjectCard
-          title="GRE Ninja"
-          description="Learn important GRE words easily on GREninja app with flashcards, contextual image and podcasts."
-          href="https://play.google.com/store/apps/details?id=com.GREninja.GRE.vocabulary"
-          Icon={Icons.GreNinja}
-          tags={["Angular", "Firebase", "Ionic"]}
-        />
+        <div className="grid w-full grid-cols-1 sm:grid-cols-2 sm:gap-8">
+          <ProjectDemo
+            title="GRE Ninja"
+            Icon={Icons.GreNinja}
+            tags={["Angular", "Firebase", "Ionic"]}
+            color={YELLOW}
+            intro="Learn GRE words with flashcards, pictures and podcasts."
+            link={{
+              href:
+                "https://play.google.com/store/apps/details?id=com.GREninja.GRE.vocabulary",
+              label: "See the app",
+            }}
+          >
+            <FlashcardDemo />
+          </ProjectDemo>
 
-        <ProjectCard
-          title="Food Menu - UI Design"
-          description="View the restaurant menu before you enter it."
-          href="https://www.figma.com/file/dSFqCEq0OQ4s1KmPunV8jk/Food-Menu?node-id=0%3A1"
-          Icon={Icons["Pizza"]}
-          tags={["Figma", "UI Design"]}
-        />
+          <ProjectDemo
+            title="Food Menu"
+            Icon={Icons.Pizza}
+            tags={["Figma", "UI Design"]}
+            color={RED}
+            intro="A design for reading a restaurant’s menu before you walk in."
+            link={{
+              href:
+                "https://www.figma.com/file/dSFqCEq0OQ4s1KmPunV8jk/Food-Menu?node-id=0%3A1",
+              label: "See the design",
+            }}
+          >
+            <MenuDemo />
+          </ProjectDemo>
+        </div>
+
         <a
           href="https://github.com/a3har"
           className="flex flex-row items-center justify-center px-4 py-2 mx-auto text-gray-800 border rounded-md dark:text-gray-300"
@@ -100,33 +157,6 @@ export default function projects() {
             </svg>
           </span>
         </a>
-
-        {/* <h3 className="mt-8 mb-4 text-2xl font-bold tracking-tight text-black md:text-4xl dark:text-white">
-          Upcoming Projects
-        </h3> */}
-        {/* <ProjectCard
-          title="Algochurn"
-          description="Your last moment friend before a Technical Interview round. Practice the most popular Data Structures & Algorithms"
-          href="#"
-          icon="algochurn"
-          tags={["NextJS", "Tailwind", "MongoDB", "NodeJS"]}
-        />
-        <ProjectCard
-          title="VSCode Resume"
-          description="A VSCode themed resume for all the web developers out there. A UI which looks exactly like a React file-system based VSCode window with create and update operations."
-          href="#"
-          icon="vscode"
-          tags={["NextJS", "Tailwind", "Hackerearth"]}
-        />
-        <ProjectCard
-          title="More projects coming soon.."
-          description="I get ideas all day 🙄, All of them are updated here as soon as I start working on them."
-          href="#"
-          icon="more"
-        /> */}
-
-        {/* 🎶 A music streaming website (like spotify) built using PHP, HTML/CSS, AJAX, JS, jQuery, JSON, mySQL and more. */}
-        {/* <Contact /> */}
       </div>
     </Container>
   )
