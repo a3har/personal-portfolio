@@ -116,46 +116,22 @@ const Overview = ({ filter }) => (
   </nav>
 )
 
-const Photo = ({ src, alt, tilt }) => {
-  if (!src && process.env.SHOW_PHOTO_PLACEHOLDERS !== "true") return null
-
-  return (
-    <div
-      className="relative w-full max-w-sm p-2 mt-4 mb-2 bg-white border border-gray-200 shadow-md dark:bg-gray-900 dark:border-gray-700"
-      style={{ transform: `rotate(${tilt}deg)` }}
-    >
-      <div className="relative" style={{ paddingBottom: "66.667%" }}>
-        {src ? (
-          <Image
-            src={src}
-            alt={alt}
-            layout="fill"
-            objectFit="cover"
-            sizes="384px"
-          />
-        ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-gray-600 border-2 border-gray-300 border-dashed bg-gray-50 dark:bg-black dark:border-gray-700 dark:text-gray-400">
-            <svg
-              className="w-8 h-8 mb-2"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-              <circle cx="12" cy="13" r="3.5" />
-            </svg>
-            <span className="text-sm font-medium">Photo needed</span>
-            <span className="text-sm">{alt}</span>
-          </div>
-        )}
-      </div>
+const Photo = ({ src, alt, tilt }) => (
+  <div
+    className="relative w-full max-w-sm p-2 mt-4 mb-2 bg-white border border-gray-200 shadow-md dark:bg-gray-900 dark:border-gray-700"
+    style={{ transform: `rotate(${tilt}deg)` }}
+  >
+    <div className="relative" style={{ paddingBottom: "66.667%" }}>
+      <Image
+        src={src}
+        alt={alt}
+        layout="fill"
+        objectFit="cover"
+        sizes="384px"
+      />
     </div>
-  )
-}
+  </div>
+)
 
 const Moment = ({ moment, id, startOpen, tilt }) => {
   const { type, title, Icon, emoji, text, points, photo } = moment

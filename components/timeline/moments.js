@@ -17,9 +17,8 @@ const A = ({ href, children }) => (
  *   title   text or JSX
  *   Icon    a logo from components/Icons, or `emoji` when there is no logo
  *   text    one paragraph, or `points` for a list
- *   photo   { src, alt }. Put the file in public/timeline and set
- *           src to "/timeline/<file>". While src is missing, a placeholder
- *           shows in development and preview builds, and nothing shows live.
+ *   photo   optional { src, alt }. Put the file in public/timeline and set
+ *           src to "/timeline/<file>".
  */
 export const YEARS = [
   {
@@ -87,7 +86,6 @@ export const YEARS = [
         emoji: "👶",
         title: "Welcomed my son, Idris",
         text: "Became a dad, the most meaningful milestone of the year.",
-        photo: { alt: "Azhar with Idris" },
       },
       {
         type: "work",
@@ -149,7 +147,6 @@ export const YEARS = [
         type: "life",
         emoji: "💍",
         title: "Tied the knot and got married to the love of my life.",
-        photo: { alt: "Our wedding day" },
       },
       {
         type: "work",
@@ -315,7 +312,6 @@ export const YEARS = [
         title: "Graduated with multiple job offers",
         text:
           "Had 3 offers in hand from Indias top MNCs. Decided to join Cognizant as a Programmer Analyst Trainee",
-        photo: { alt: "Graduation day" },
       },
       {
         type: "work",
@@ -434,7 +430,6 @@ export const YEARS = [
         title: "Plays on Stage Live",
         text:
           "It felt absolutely insane when an introverted kid like me decided to take this step and got to play with an amazing set of musicians.",
-        photo: { alt: "Playing live on stage" },
       },
     ],
   },
@@ -454,7 +449,6 @@ export const YEARS = [
         title: "Bought My First Guitar",
         text:
           "I saved up some cash and bought my first acoustic guitar. I use this even to this day.",
-        photo: { alt: "My first acoustic guitar" },
       },
     ],
   },
@@ -508,7 +502,6 @@ export const YEARS = [
         type: "life",
         emoji: "🍼",
         title: "An Engineer was Born in Bahrain",
-        photo: { alt: "Baby photo from Bahrain" },
       },
     ],
   },
