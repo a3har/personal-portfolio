@@ -97,27 +97,35 @@ export default function Container(props) {
           )}
         </button>
         <div>
-          <NextLink href="/">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">Home</a>
+          <NextLink
+            href="/"
+            className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
+          >
+            Home
           </NextLink>
-          <NextLink href="/blog">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">Blog</a>
+          <NextLink
+            href="/blog"
+            className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
+          >
+            Blog
           </NextLink>
 
-          <NextLink href="/dashboard">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">
-              Dashboard
-            </a>
+          <NextLink
+            href="/dashboard"
+            className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
+          >
+            Dashboard
           </NextLink>
           {/* <NextLink href="/snippets">
             <a className="hidden p-1 text-gray-900 sm:p-4 md:inline dark:text-gray-100">
               Snippets
             </a>
           </NextLink> */}
-          <NextLink href="/projects">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">
-              Projects
-            </a>
+          <NextLink
+            href="/projects"
+            className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
+          >
+            Projects
           </NextLink>
         </div>
       </nav>

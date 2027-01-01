@@ -10,7 +10,6 @@ export const StaticLinkPreview = ({ children, url }) => {
   const width = 200;
   const height = 125;
   const quality = 50;
-  const layout = "fixed";
 
   // Simplifies things by encoding our microlink params into a query string.
   const params = encode({
@@ -60,8 +59,8 @@ export const StaticLinkPreview = ({ children, url }) => {
               width={width}
               height={height}
               quality={quality}
-              layout={layout}
-              priority={true}
+              alt=""
+              loading="eager"
             />
           </div>
         </Portal>
@@ -81,6 +80,7 @@ export const StaticLinkPreview = ({ children, url }) => {
 
         <HoverCardPrimitive.Content side="top" align="center" sideOffset={10}>
           <Transition
+            as="div"
             show={isOpen}
             appear={true}
             enter="transform transition duration-300 origin-bottom ease-out"
@@ -100,8 +100,8 @@ export const StaticLinkPreview = ({ children, url }) => {
                 width={width}
                 height={height}
                 quality={quality}
-                layout={layout}
-                priority={true}
+                alt=""
+                loading="eager"
                 className="rounded-lg"
               />
             </span>
