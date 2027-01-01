@@ -48,10 +48,6 @@ export default function projects() {
           tags={["React", "Node", "Shopify"]}
           color={YELLOW}
           intro="A Shopify app that adds offers and rules to the checkout. Add a few extras and watch what happens to the order."
-          link={{
-            href: "https://apps.shopify.com/future-ai-custom-discounts",
-            label: "See the app",
-          }}
         >
           <CheckoutDemo />
         </ProjectDemo>

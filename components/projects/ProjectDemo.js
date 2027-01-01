@@ -20,14 +20,16 @@ export default function ProjectDemo({
       </div>
       <p className="leading-7 text-gray-600 dark:text-gray-400">
         {intro}{" "}
-        <a
-          className="font-medium text-gray-900 underline dark:text-gray-100"
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {link.label}
-        </a>
+        {link && (
+          <a
+            className="font-medium text-gray-900 underline dark:text-gray-100"
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {link.label}
+          </a>
+        )}
       </p>
       <p className="mt-1 mb-5 text-sm text-gray-500">{tags.join(", ")}</p>
       <div className={styles.stage} style={{ backgroundColor: color }}>
