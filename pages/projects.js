@@ -19,7 +19,6 @@ export default function projects() {
     <Container
       title={`Projects – ${NAME}`}
       description="Projects I've built and designed, each with a small piece you can try."
-      image="/avatar.jpg"
     >
       <div className="flex flex-col items-start justify-center w-full max-w-2xl mx-auto mb-16">
         <h1 className="mb-4 text-3xl font-bold tracking-tight text-black md:text-5xl dark:text-white">
@@ -32,6 +31,7 @@ export default function projects() {
         </h2>
 
         <ProjectDemo
+          id="outmarket-ai"
           title="Outmarket AI: AI for Insurance"
           story="outmarket-ai"
           Icon={Icons.Outmarket}
@@ -44,8 +44,10 @@ export default function projects() {
         </ProjectDemo>
 
         <ProjectDemo
+          id="checkout-sections"
           title="Checkout Sections & Upsell AI"
           story="checkout-sections"
+          ended="Sunset. No longer on the Shopify App Store."
           Icon={Icons.Checkout}
           tags={["React", "Node", "Shopify"]}
           color={YELLOW}
@@ -55,7 +57,9 @@ export default function projects() {
         </ProjectDemo>
 
         <ProjectDemo
+          id="glood"
           title="Glood Product Recommendations"
+          story="glood"
           Icon={Icons.Glood}
           tags={["React", "Django", "Shopify"]}
           color={PINK}
@@ -74,7 +78,7 @@ export default function projects() {
           tags={["Next", "Node", "LLM", "AI"]}
           color={RED}
           intro="One way to talk to many AI models. Choose a company, send a message and watch where it goes."
-          link={{ href: "https://zella.ai/", label: "Visit Zella AI" }}
+          ended="Sunset. Its website is no longer online."
         >
           <GatewayDemo />
         </ProjectDemo>
@@ -115,11 +119,7 @@ export default function projects() {
             tags={["Angular", "Firebase", "Ionic"]}
             color={YELLOW}
             intro="Learn GRE words with flashcards, pictures and podcasts."
-            link={{
-              href:
-                "https://play.google.com/store/apps/details?id=com.GREninja.GRE.vocabulary",
-              label: "See the app",
-            }}
+            ended="Sunset. No longer on Google Play."
           >
             <FlashcardDemo />
           </ProjectDemo>

@@ -1,4 +1,4 @@
-import hydrate from "next-mdx-remote/hydrate";
+import { MDXRemote } from "next-mdx-remote";
 
 import { getFileBySlug } from "@/lib/mdx";
 import { getStories } from "@/lib/stories";
@@ -6,11 +6,9 @@ import StoryLayout from "@/layouts/story";
 import MDXComponents from "@/components/MDXComponents";
 
 export default function Story({ mdxSource, frontMatter, next }) {
-  const content = hydrate(mdxSource, { components: MDXComponents });
-
   return (
     <StoryLayout frontMatter={frontMatter} next={next}>
-      {content}
+      <MDXRemote {...mdxSource} components={MDXComponents} />
     </StoryLayout>
   );
 }

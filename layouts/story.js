@@ -12,7 +12,7 @@ const Fact = ({ label, children }) => (
 );
 
 export default function StoryLayout({ children, frontMatter, next }) {
-  const { title, hook, summary, role, when, builtWith, link, linkText } =
+  const { title, hook, summary, role, when, builtWith, status, link, linkText } =
     frontMatter;
   const Icon = Icons[frontMatter.icon];
 
@@ -23,10 +23,11 @@ export default function StoryLayout({ children, frontMatter, next }) {
       type="article"
     >
       <article className="w-full max-w-2xl mx-auto mb-16">
-        <Link href="/projects">
-          <a className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
-            ← All projects
-          </a>
+        <Link
+          href="/projects"
+          className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+        >
+          ← All projects
         </Link>
         {Icon && (
           <div className="w-max p-2 mt-8 mb-4 -ml-2 bg-white rounded">
@@ -39,6 +40,11 @@ export default function StoryLayout({ children, frontMatter, next }) {
         <p className="text-xl leading-8 text-gray-600 dark:text-gray-400">
           {hook}
         </p>
+        {status && (
+          <p className="inline-block px-3 py-1 mt-6 text-sm text-yellow-900 bg-yellow-100 rounded">
+            {status}
+          </p>
+        )}
         <dl className="grid grid-cols-1 gap-4 py-5 my-8 border-t border-b border-gray-200 sm:grid-cols-3 dark:border-gray-800">
           {role && <Fact label="My role">{role}</Fact>}
           {when && <Fact label="When">{when}</Fact>}
@@ -58,13 +64,14 @@ export default function StoryLayout({ children, frontMatter, next }) {
           </a>
         )}
         {next && (
-          <Link href={`/projects/${next.slug}`}>
-            <a className="block p-4 mt-12 border border-gray-200 rounded hover:shadow dark:border-gray-800">
+          <Link
+            href={`/projects/${next.slug}`}
+            className="block p-4 mt-12 border border-gray-200 rounded hover:shadow dark:border-gray-800"
+          >
               <span className="text-sm text-gray-500">Next story</span>
               <span className="block text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100">
                 {next.title} →
               </span>
-            </a>
           </Link>
         )}
       </article>

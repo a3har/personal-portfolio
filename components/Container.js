@@ -7,6 +7,13 @@ import { useTheme } from "next-themes";
 import Footer from "@/components/Footer";
 
 import * as AppConfig from "constants/app";
+import * as Social from "constants/social";
+
+const DEFAULT_IMAGE = "/static/images/banner.png";
+
+// Apps that show link previews only accept full image addresses.
+const toAbsoluteUrl = (path) =>
+  path.startsWith("http") ? path : `https://${AppConfig.DOMAIN}${path}`;
 
 export default function Container(props) {
   const [mounted, setMounted] = useState(false);
@@ -20,9 +27,9 @@ export default function Container(props) {
   const meta = {
     title: AppConfig.TITLE,
     description: AppConfig.DESCRIPTION,
-    image: `https://${AppConfig.DOMAIN}/static/images/banner.png`,
     type: "website",
     ...customMeta,
+    image: toAbsoluteUrl(customMeta.image || DEFAULT_IMAGE),
   };
 
   return (
@@ -45,7 +52,7 @@ export default function Container(props) {
         <meta property="og:title" content={meta.title} />
         <meta property="og:image" content={meta.image} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@mannupaaji" />
+        <meta name="twitter:site" content={Social.TWITTER_HANDLE} />
         <meta name="twitter:title" content={meta.title} />
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />
@@ -90,27 +97,35 @@ export default function Container(props) {
           )}
         </button>
         <div>
-          <NextLink href="/">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">Home</a>
+          <NextLink
+            href="/"
+            className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
+          >
+            Home
           </NextLink>
-          <NextLink href="/blog">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">Blog</a>
+          <NextLink
+            href="/blog"
+            className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
+          >
+            Blog
           </NextLink>
 
-          <NextLink href="/dashboard">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">
-              Dashboard
-            </a>
+          <NextLink
+            href="/dashboard"
+            className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
+          >
+            Dashboard
           </NextLink>
           {/* <NextLink href="/snippets">
             <a className="hidden p-1 text-gray-900 sm:p-4 md:inline dark:text-gray-100">
               Snippets
             </a>
           </NextLink> */}
-          <NextLink href="/projects">
-            <a className="p-1 text-gray-900 sm:p-4 dark:text-gray-100">
-              Projects
-            </a>
+          <NextLink
+            href="/projects"
+            className="p-1 text-gray-900 sm:p-4 dark:text-gray-100"
+          >
+            Projects
           </NextLink>
         </div>
       </nav>
