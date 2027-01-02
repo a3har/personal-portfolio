@@ -282,12 +282,16 @@ export const Laptop = () => (
 export const Zs = () => (
   <g className="text-black dark:text-white">
     {[0, 1, 2].map((i) => (
-      <g key={i} transform={`translate(${800 + i * 70} ${230 - i * 70})`}>
+      <g
+        key={i}
+        transform={`translate(${810 + i * 65} ${330 - i * 55}) scale(${
+          0.9 + i * 0.25
+        })`}
+      >
         <path
           className={styles.z}
           style={{ animationDelay: `${i * 0.8}s` }}
           d="M0 0H44L0 54H46"
-          transform={`scale(${0.9 + i * 0.3})`}
           {...line}
           stroke="currentColor"
           strokeWidth="13"
@@ -337,16 +341,17 @@ export const Head = ({ blinkRef, leftBrowRef, rightBrowRef }) => (
       </g>
     </g>
     <path fill="black" fillRule="evenodd" d={BEARD} />
-    {/* Asleep: the grin closes to a small, breathing "o". */}
+    {/* Asleep: the grin closes to a small, contented smile. */}
     <g className={styles.sleepingMouth}>
-      <ellipse cx="600" cy="360" rx="92" ry="46" fill="black" />
-      <ellipse
-        className={styles.breath}
-        cx="612"
-        cy="362"
-        rx="20"
-        ry="15"
-        fill="white"
+      <path
+        d="M512 362C514 322 560 314 604 316C650 314 696 330 696 366C694 398 652 410 604 408C556 406 512 398 512 362Z"
+        fill="black"
+      />
+      <path
+        d="M566 358Q606 384 646 352"
+        {...line}
+        stroke="white"
+        strokeWidth="11"
       />
     </g>
     <g className={styles.glasses}>

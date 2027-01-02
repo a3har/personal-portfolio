@@ -70,7 +70,7 @@
   transform-origin: 600px 1800px;
 }
 
-/* Asleep: head down, eyes shut, mouth open. */
+/* Asleep: head down, eyes shut, mouth closed. */
 .sleepingEyes,
 .sleepingMouth,
 .avatar[data-activity="sleeping"] .smilingEyes {
@@ -87,14 +87,9 @@
   transition-duration: 1.2s;
 }
 
-.breath {
-  transform-origin: 612px 362px;
-  animation: breathe 3.2s ease-in-out infinite;
-}
-
 .z {
   opacity: 0;
-  animation: float 3.2s ease-out infinite;
+  animation: doze 3.2s ease-out infinite;
 }
 
 /* Dark mode puts tinted lenses in the glasses. Their glint follows the cursor,
@@ -205,9 +200,19 @@
   }
 }
 
-@keyframes breathe {
-  50% {
-    transform: scale(1.35);
+/* Stays below the menu bar, which would cut the letters off. */
+@keyframes doze {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) rotate(-8deg);
+  }
+  25%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) rotate(10deg);
   }
 }
 
