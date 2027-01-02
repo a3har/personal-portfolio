@@ -6,17 +6,25 @@ import { findEmptySpot } from "@/lib/findEmptySpot"
 import { getKozhikodeTime } from "@/lib/kozhikode"
 import styles from "@/styles/LivingAvatar.module.css"
 
-const FIRST_PEEK_MS = 12000
-const TIME_BETWEEN_MS = [45000, 75000]
+const FIRST_PEEK_MS = 6000
+const TIME_BETWEEN_MS = [25000, 45000]
+// If the page moved before he got a proper look.
+const AFTER_INTERRUPTION_MS = 5000
 const MOST_PEEKS_PER_PAGE = 4
 // If it's a bad moment, look again this much later.
 const TRY_AGAIN_MS = 1000
 // Scrolling has to have stopped for this long.
-const SETTLED_MS = 1200
+const SETTLED_MS = 700
+// Smaller movements than this, in pixels, don't count as scrolling.
+const JITTER = 4
+// He stays away this long after the last key press.
+const TYPING_MS = 5000
 
 // He shows his eyes first, then the rest, and then goes.
 const PEEP_MS = 900
 const LOOK_MS = 3600
+// Long enough to count as having been seen.
+const GLIMPSE_MS = 1000
 const CAUGHT_MS = 450
 const LEAVE_MS = 500
 
@@ -39,7 +47,6 @@ const SMALL = {
 
 const isBadMoment = () => {
   if (document.hidden) return true
-  if (document.activeElement?.matches("input, textarea, select")) return true
   // One of him is enough.
   const avatar = document.querySelector("[data-living-avatar]")
   if (!avatar) return false
@@ -59,7 +66,10 @@ export default function AvatarPeek() {
     let timer
     let count = 0
     let isOut = false
+    let hasLooked = false
     let lastMoved = 0
+    let lastTyped = 0
+    let lastScroll = window.scrollY
     const later = (action, ms) => {
       clearTimeout(timer)
       timer = setTimeout(action, ms)
@@ -71,6 +81,11 @@ export default function AvatarPeek() {
       setPeek((current) => current && { ...current, stage: "leaving" })
       later(() => {
         setPeek(null)
+        if (!hasLooked) {
+          later(tryToPeek, AFTER_INTERRUPTION_MS)
+          return
+        }
+        count += 1
         if (count >= MOST_PEEKS_PER_PAGE) return
         const [least, most] = TIME_BETWEEN_MS
         later(tryToPeek, least + Math.random() * (most - least))
@@ -78,9 +93,10 @@ export default function AvatarPeek() {
     }
 
     const tryToPeek = () => {
-      const isMoving = Date.now() - lastMoved < SETTLED_MS
+      const now = Date.now()
+      const isBusy = now - lastMoved < SETTLED_MS || now - lastTyped < TYPING_MS
       const spot =
-        !isMoving &&
+        !isBusy &&
         !isBadMoment() &&
         findEmptySpot(
           window.innerWidth < 768 ? [MEDIUM, SMALL] : [LARGE, MEDIUM]
@@ -89,8 +105,8 @@ export default function AvatarPeek() {
         later(tryToPeek, TRY_AGAIN_MS)
         return
       }
-      count += 1
       isOut = true
+      hasLooked = false
       const isSleepy = getKozhikodeTime().part === "night"
       setPeek({
         spot,
@@ -98,6 +114,7 @@ export default function AvatarPeek() {
         stage: "hidden",
         onCatch: () => {
           if (!isOut) return
+          hasLooked = true
           setPeek((current) => current && { ...current, stage: "caught" })
           later(leave, CAUGHT_MS)
         },
@@ -108,7 +125,10 @@ export default function AvatarPeek() {
         show("peeping")
         later(() => {
           show("looking")
-          later(leave, LOOK_MS)
+          later(() => {
+            hasLooked = true
+            later(leave, LOOK_MS - GLIMPSE_MS)
+          }, GLIMPSE_MS)
         }, PEEP_MS)
       }, 50)
     }
@@ -117,15 +137,26 @@ export default function AvatarPeek() {
       lastMoved = Date.now()
       leave()
     }
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - lastScroll) < JITTER) return
+      lastScroll = window.scrollY
+      onMove()
+    }
+    const onType = () => {
+      lastTyped = Date.now()
+      leave()
+    }
 
     later(tryToPeek, FIRST_PEEK_MS)
-    window.addEventListener("scroll", onMove, { passive: true })
+    window.addEventListener("scroll", onScroll, { passive: true })
     window.addEventListener("resize", onMove)
+    window.addEventListener("input", onType)
     return () => {
       clearTimeout(timer)
       setPeek(null)
-      window.removeEventListener("scroll", onMove)
+      window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onMove)
+      window.removeEventListener("input", onType)
     }
   }, [asPath])
 
