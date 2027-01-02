@@ -81,7 +81,7 @@ export default function Home() {
             wide
             title="Outmarket AI"
             description="Helps insurance agencies get through their paperwork faster, from the first quote to the final policy."
-            href="/projects#outmarket-ai"
+            href="/projects/outmarket-ai"
             Icon={Icons.Outmarket}
             Art={InsuranceArt}
             color={PURPLE}
@@ -90,7 +90,7 @@ export default function Home() {
           <ProjectCard
             title="Checkout Sections"
             description="A Shopify app that adds offers and rules to the checkout."
-            href="/projects#checkout-sections"
+            href="/projects/checkout-sections"
             Icon={Icons.Checkout}
             Art={CheckoutArt}
             color={YELLOW}
@@ -100,7 +100,7 @@ export default function Home() {
           <ProjectCard
             title="Glood"
             description="A Shopify app that suggests what shoppers are likely to want next."
-            href="/projects#glood"
+            href="/projects/glood"
             Icon={Icons.Glood}
             Art={RecommendationsArt}
             color={PINK}

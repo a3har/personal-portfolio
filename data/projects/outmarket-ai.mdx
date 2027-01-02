@@ -1,0 +1,94 @@
+---
+title: "Outmarket AI"
+hook: "An AI platform that takes the retyping, checking and comparing off an insurance broker's desk."
+summary: "How I helped Outmarket AI go from setting up every customer by hand to letting any agency sign up and start the same day."
+order: 1
+icon: "Outmarket"
+role: "Senior Software Engineer"
+when: "2024 to now"
+builtWith: "Next.js, React, Node, Python, Postgres"
+link: "https://outmarket.ai/"
+linkText: "Visit Outmarket AI"
+---
+
+<StoryImage
+  src="/static/projects/outmarket-signup.jpg"
+  alt="Outmarket's Create your account page, the first of four steps: Account, Team, Plan and Setup"
+  caption="Signing up for Outmarket today. Four steps, and no sales call."
+/>
+
+## The problem
+
+Insurance brokers spend much of the day on documents: comparing quotes line by line, checking each new policy against the last one, filling in the same forms. Outmarket uses AI to take that work off them.
+
+But for a long time, getting started was slow. Every new agency had to be set up by hand, by us. That works for a few large customers. It doesn't work for a four-person agency that wants to try it this afternoon.
+
+I joined in 2024 as engineer #3, and opening that door became the biggest part of my work.
+
+## What I did
+
+### Letting agencies sign themselves up
+
+In spring 2025 I built the first version of self-serve: an agency could create an account, choose a plan, pay, and invite its team without waiting for us.
+
+The screens were the easy bit. The hard question was **who do you let in?** Every agency gets its own private workspace, and each one costs money to create and run. Open that to the whole internet and a few things can go wrong:
+
+- **Fake sign-ups cost real money.** Each one could use up a workspace that nobody will ever pay for.
+- **Bots don't get tired.** Left alone, they could flood the sign-up and slow things down for real customers.
+- **Anyone can claim to be an agency.** The wrong person must never end up in a real agency's workspace.
+
+So most of the work is in what happens between pressing "Continue" and getting a workspace. I worked on those checks across the whole path, from the first form to payment to setup. I won't describe how they all work here, for obvious reasons.
+
+Stricter checks came with a cost. The clearest example is that we couldn't let people sign up with a free email address, like Gmail. That's awkward for a small agency that runs on one. But anyone can make a free address in a minute, and it says nothing about who they work for.
+
+In October 2026 we launched Outmarket Lite, the plan any small agency can buy online. I rebuilt the sign-up screens for it, with one main thing to do on each screen, and made them work properly on a phone.
+
+### The website
+
+I lead the work on the company's website, [outmarket.ai](https://outmarket.ai/), and have since its first version in December 2024. It's a team effort. The site is where most agencies meet Outmarket, and where the sign-up button lives.
+
+<StoryImage
+  src="/static/projects/outmarket-website.jpg"
+  alt="The pricing page on outmarket.ai, with a Sign Up button for Lite and a Contact Us button for Enterprise"
+  caption="The pricing page. Small agencies sign up, and larger ones talk to the team."
+/>
+
+### Signing up through a partner
+
+Some agencies arrive through a partner instead. [BTIS](https://marketplace.btisinc.com/norbies-news/ai-for-insurance-agencies-it-is-everywhere-but-can-it-be-trusted/), an insurance wholesaler, includes Outmarket's quote comparison in its own subscription. I built the connection between the two, so an agent can go from BTIS straight into Outmarket. If their agency doesn't have a workspace yet, one is created for them.
+
+### What happens behind the button
+
+Setting up a workspace used to be a job for a person. Now it runs by itself, and I did a lot of the work on that: creating each agency's private database, putting the right plan and people in it, recovering when a step fails halfway, and cleaning up workspaces that are no longer needed.
+
+### Looking after 300+ workspaces
+
+Once an agency is in, someone has to look after its workspace, and there are now more than 300 of them. I've worked steadily on the internal tools our team uses for that: one page to find any workspace and check on it, and another to manage the people inside it. Jobs that would mean opening workspaces one at a time can now be done across all of them at once.
+
+### Plans, features and billing
+
+What an agency can use depends on its plan, and some get extra features on top. I built much of the system that keeps track of that, including the tool our team uses to launch a new feature to one agency, a few, or everyone.
+
+Billing sits right behind it. I worked on paying online from checkout to adding seats to handling failed payments. Bigger contracts are handled separately.
+
+### Keeping accounts safe
+
+- **Single sign-on (SSO):** people log in with the work account they already have, so there's no extra password to forget or steal. When someone leaves, the agency has only one account to turn off. I built the first version.
+- **Two-step login (MFA):** a stolen password alone isn't enough to get in. I built the first version of this too.
+- **Team permissions:** I worked on the system that decides what each person can open.
+
+<StoryImage
+  src="/static/projects/outmarket-teams.jpg"
+  alt="The team settings screen, with switches for what each team can open"
+  caption="Choosing what each team can open."
+/>
+
+### Showing agencies what they use
+
+I built the first usage analytics page, which shows an agency who on its team is using Outmarket, and for what. I also built the first Ask AI and Market Search screens in the React app. Ask AI lets brokers ask questions about their own data. Market Search helps them work out which insurance carriers will cover which kinds of clients.
+
+## The result
+
+Any agency can now [sign up and start the same day](https://outmarket.ai/blog/meet-outmarket-lite-an-ai-jump-start-for-any-agency), with no sales call and no setup project.
+
+More than 300 agencies and 10,000 people now use Outmarket, including [30 of the top 100 US brokers](https://outmarket.ai/blog/thank-you-for-an-incredible-2026). Many people built the product they use. But letting agencies in without setting each one up by hand is a big reason we could grow this fast.

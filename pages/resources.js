@@ -99,8 +99,8 @@ export default function Snippets({ snippets }) {
 
           <ResourcesCard
             title="Open Source Icons Pack"
-            link="https://tabler-icons.io/"
-            websiteLink="tabler-icons.io"
+            link="https://tabler.io/icons"
+            websiteLink="tabler.io/icons"
             description="More free icons"
           />
 
@@ -135,19 +135,7 @@ export default function Snippets({ snippets }) {
             websiteLink="bgjar.com"
             description="Generate beautfiful backgrounds"
           />
-          <ResourcesCard
-            title="Avatar Library"
-            link="https://limitlessdesigns.io/avatar-illustrations/"
-            websiteLink="limitlessdesigns.io"
-            description="Free and unique Avatars"
-          />
 
-          <ResourcesCard
-            title="Notion Style Avatars"
-            link="https://cvbox.org/"
-            websiteLink="https://cvbox.org/"
-            description="Create high quality free notion styles avatars"
-          />
 
           {/* https://bgjar.com/ */}
         </div>
@@ -175,24 +163,6 @@ export default function Snippets({ snippets }) {
             description="Browser inside VSCode"
           />
 
-          <ResourcesCard
-            title="Site Inspector"
-            link="https://www.getsiteinspector.com/"
-            websiteLink="getsiteinspector.com"
-            description="Inspect your site for errors"
-          />
-          <ResourcesCard
-            title="Public APIs"
-            link="https://public-apis.xyz/"
-            websiteLink="public-apis.xyz"
-            description="Collection of public apis"
-          />
-          <ResourcesCard
-            title="EasyDB"
-            link="https://easydb.io/"
-            websiteLink="easydb.io"
-            description="One click DB deploy - no server"
-          />
 
           <ResourcesCard
             title="Background Remover"
@@ -256,18 +226,6 @@ export default function Snippets({ snippets }) {
             link="https://themesberg.com/product/ui-kit/pixel-free-bootstrap-5-ui-kit"
             websiteLink="themesberg.com"
             description="Free modern, clean Bootstrap 4+ Theme"
-          />
-          <ResourcesCard
-            title="Free Templates"
-            link="http://www.mashup-template.com/templates.html"
-            websiteLink="mashup-template.com"
-            description="Modern HTML templates"
-          />
-          <ResourcesCard
-            title="Landing Stock"
-            link="https://landingstock.com/"
-            websiteLink="landingstock.com"
-            description="Free landing page designs"
           />
           <ResourcesCard
             title="Free Themes & Templates"

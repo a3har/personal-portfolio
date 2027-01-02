@@ -1,6 +1,10 @@
+import Link from "next/link"
+
 import styles from "@/styles/Projects.module.css"
 
-// Shared frame for a project: who, what, and a small piece of it to play with
+// Shared frame for a project: who, what, and a small piece of it to play with.
+// `story` is the name of its page under /projects, if it has one.
+// `ended` says so when a project is no longer running.
 export default function ProjectDemo({
   id,
   title,
@@ -8,6 +12,8 @@ export default function ProjectDemo({
   tags,
   color,
   link,
+  story,
+  ended,
   children,
   intro,
 }) {
@@ -25,6 +31,14 @@ export default function ProjectDemo({
       </div>
       <p className="leading-7 text-gray-600 dark:text-gray-400">
         {intro}{" "}
+        {story && (
+          <Link
+            href={`/projects/${story}`}
+            className="mr-3 font-medium text-gray-900 underline whitespace-nowrap dark:text-gray-100"
+          >
+            Read the story
+          </Link>
+        )}
         {link && (
           <a
             className="font-medium text-gray-900 underline dark:text-gray-100"
@@ -36,7 +50,10 @@ export default function ProjectDemo({
           </a>
         )}
       </p>
-      <p className="mt-1 mb-5 text-sm text-gray-500">{tags.join(", ")}</p>
+      <p className="mt-1 mb-5 text-sm text-gray-500">
+        {tags.join(", ")}
+        {ended && <span className="block mt-1">{ended}</span>}
+      </p>
       <div className={styles.stage} style={{ backgroundColor: color }}>
         {children}
       </div>

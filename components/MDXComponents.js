@@ -18,6 +18,7 @@ import Table from "@/components/Table";
 import VideoDemo from "./VideoDemo";
 import VideoComponent from "./VideoComponent";
 import Button from "./Button";
+import StoryComponents from "./stories";
 
 const CustomLink = (props) => {
   const href = props.href;
@@ -46,6 +47,7 @@ const MDXComponents = {
   StepLargeCustom,
   VideoComponent,
   Button,
+  ...StoryComponents,
 };
 
 export default MDXComponents;

@@ -33,6 +33,7 @@ export default function projects() {
         <ProjectDemo
           id="outmarket-ai"
           title="Outmarket AI: AI for Insurance"
+          story="outmarket-ai"
           Icon={Icons.Outmarket}
           tags={["Next.js", "React", "Postgres", "LLM", "AI"]}
           color={PURPLE}
@@ -45,6 +46,8 @@ export default function projects() {
         <ProjectDemo
           id="checkout-sections"
           title="Checkout Sections & Upsell AI"
+          story="checkout-sections"
+          ended="Sunset. No longer on the Shopify App Store."
           Icon={Icons.Checkout}
           tags={["React", "Node", "Shopify"]}
           color={YELLOW}
@@ -56,6 +59,7 @@ export default function projects() {
         <ProjectDemo
           id="glood"
           title="Glood Product Recommendations"
+          story="glood"
           Icon={Icons.Glood}
           tags={["React", "Django", "Shopify"]}
           color={PINK}
@@ -74,13 +78,14 @@ export default function projects() {
           tags={["Next", "Node", "LLM", "AI"]}
           color={RED}
           intro="One way to talk to many AI models. Choose a company, send a message and watch where it goes."
-          link={{ href: "https://zella.ai/", label: "Visit Zella AI" }}
+          ended="Sunset. Its website is no longer online."
         >
           <GatewayDemo />
         </ProjectDemo>
 
         <ProjectDemo
           title="Rent Rover"
+          story="rent-rover"
           Icon={Icons.RentRover}
           tags={["React", "Frontend", "UI Design"]}
           color={PURPLE}
@@ -115,11 +120,7 @@ export default function projects() {
             tags={["Angular", "Firebase", "Ionic"]}
             color={YELLOW}
             intro="Learn GRE words with flashcards, pictures and podcasts."
-            link={{
-              href:
-                "https://play.google.com/store/apps/details?id=com.GREninja.GRE.vocabulary",
-              label: "See the app",
-            }}
+            ended="Sunset. No longer on Google Play."
           >
             <FlashcardDemo />
           </ProjectDemo>
