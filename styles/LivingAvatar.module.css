@@ -167,6 +167,79 @@
   transform: translate(8px, 12px) rotate(4deg);
 }
 
+/* Peeping in from the edge of the screen. The box stays on empty space and only
+   the head in it can be tapped. */
+.peek {
+  position: fixed;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.peeker {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.3, 0.9, 0.4, 1);
+}
+
+.peeker g {
+  pointer-events: auto;
+}
+
+/* He faces right, so flip him when he leans in from the right. */
+.peek[data-side="right"] {
+  transform: scaleX(-1);
+}
+
+.peek .peeker {
+  transform: translateX(-100%);
+}
+
+.peek[data-stage="peeping"] .peeker {
+  transform: translateX(-45%);
+}
+
+.peek[data-side="bottom"] .peeker {
+  transform: translateY(100%);
+}
+
+.peek[data-side="bottom"][data-stage="peeping"] .peeker {
+  transform: translateY(35%);
+}
+
+.peek[data-stage="looking"] .peeker.peeker.peeker,
+.peek[data-stage="caught"] .peeker.peeker.peeker {
+  transform: none;
+}
+
+.peek[data-stage="leaving"] .peeker {
+  transition: transform 0.3s ease-in;
+}
+
+/* Eyes going along the lines of the page. */
+.peek[data-stage="looking"] .leftEye {
+  animation: readLeft 1.8s linear infinite;
+}
+
+.peek[data-stage="looking"] .rightEye {
+  animation: readRight 1.8s linear infinite;
+}
+
+.peek[data-stage="caught"] .leftBrow,
+.peek[data-stage="caught"] .rightBrow {
+  transform: translateY(-30px);
+  transition-duration: 0.1s;
+}
+
+/* A quiet little smile, until he's caught and grins. */
+.peek:not([data-stage="caught"]) .closedMouth,
+.peek:not([data-stage="caught"]) .sleepingMouth,
+.avatar[data-sleepy="true"] .eyelids {
+  opacity: 1;
+}
+
 /* Bedtime: he dozes off where he sits, the bed slides in, he hops into it and
    the blanket comes up to his chin. Waking sends it all away again. */
 .sitter,
@@ -322,6 +395,26 @@
   }
   97% {
     transform: scaleY(0.1);
+  }
+}
+
+@keyframes readLeft {
+  0%,
+  100% {
+    transform: translate(-8px, 8px);
+  }
+  80% {
+    transform: translate(24px, 10px);
+  }
+}
+
+@keyframes readRight {
+  0%,
+  100% {
+    transform: translate(-14px, 8px);
+  }
+  80% {
+    transform: translate(8px, 10px);
   }
 }
 

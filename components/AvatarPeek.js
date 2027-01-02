@@ -1,0 +1,163 @@
+import { useEffect, useState } from "react"
+import { useRouter } from "next/router"
+
+import { Fingers, Head } from "@/components/avatar/parts"
+import { findEmptySpot } from "@/lib/findEmptySpot"
+import { getKozhikodeTime } from "@/lib/kozhikode"
+import styles from "@/styles/LivingAvatar.module.css"
+
+const FIRST_PEEK_MS = 12000
+const TIME_BETWEEN_MS = [45000, 75000]
+const MOST_PEEKS_PER_PAGE = 4
+// If it's a bad moment, look again this much later.
+const TRY_AGAIN_MS = 1000
+// Scrolling has to have stopped for this long.
+const SETTLED_MS = 1200
+
+// He shows his eyes first, then the rest, and then goes.
+const PEEP_MS = 900
+const LOOK_MS = 3600
+const CAUGHT_MS = 450
+const LEAVE_MS = 500
+
+const SIZES = {
+  large: {
+    left: { width: 84, height: 124 },
+    right: { width: 84, height: 124 },
+    bottom: { width: 156, height: 84 },
+  },
+  small: {
+    left: { width: 58, height: 86 },
+    right: { width: 58, height: 86 },
+    bottom: { width: 112, height: 60 },
+  },
+}
+
+const isBadMoment = () => {
+  if (document.hidden) return true
+  if (document.activeElement?.matches("input, textarea, select")) return true
+  // One of him is enough.
+  const avatar = document.querySelector("[data-living-avatar]")
+  if (!avatar) return false
+  const box = avatar.getBoundingClientRect()
+  return box.bottom > 0 && box.top < window.innerHeight
+}
+
+// Now and then he peeps in from the edge of the screen to see what you're
+// reading. He only uses empty space, and ducks away when the page moves.
+export default function AvatarPeek() {
+  const { asPath } = useRouter()
+  const [peek, setPeek] = useState(null)
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+    let timer
+    let count = 0
+    let isOut = false
+    let lastMoved = 0
+    const later = (action, ms) => {
+      clearTimeout(timer)
+      timer = setTimeout(action, ms)
+    }
+
+    const leave = () => {
+      if (!isOut) return
+      isOut = false
+      setPeek((current) => current && { ...current, stage: "leaving" })
+      later(() => {
+        setPeek(null)
+        if (count >= MOST_PEEKS_PER_PAGE) return
+        const [least, most] = TIME_BETWEEN_MS
+        later(tryToPeek, least + Math.random() * (most - least))
+      }, LEAVE_MS)
+    }
+
+    const tryToPeek = () => {
+      const isMoving = Date.now() - lastMoved < SETTLED_MS
+      const spot =
+        !isMoving &&
+        !isBadMoment() &&
+        findEmptySpot(window.innerWidth < 768 ? SIZES.small : SIZES.large)
+      if (!spot) {
+        later(tryToPeek, TRY_AGAIN_MS)
+        return
+      }
+      count += 1
+      isOut = true
+      const isSleepy = getKozhikodeTime().part === "night"
+      setPeek({
+        spot,
+        isSleepy,
+        stage: "hidden",
+        onCatch: () => {
+          if (!isOut) return
+          setPeek((current) => current && { ...current, stage: "caught" })
+          later(leave, CAUGHT_MS)
+        },
+      })
+      const show = (stage) =>
+        setPeek((current) => current && { ...current, stage })
+      later(() => {
+        show("peeping")
+        later(() => {
+          show("looking")
+          later(leave, LOOK_MS)
+        }, PEEP_MS)
+      }, 50)
+    }
+
+    const onMove = () => {
+      lastMoved = Date.now()
+      leave()
+    }
+
+    later(tryToPeek, FIRST_PEEK_MS)
+    window.addEventListener("scroll", onMove, { passive: true })
+    window.addEventListener("resize", onMove)
+    return () => {
+      clearTimeout(timer)
+      setPeek(null)
+      window.removeEventListener("scroll", onMove)
+      window.removeEventListener("resize", onMove)
+    }
+  }, [asPath])
+
+  if (!peek) return null
+  const { spot, stage } = peek
+  const { side, left, top, width, height } = spot
+
+  return (
+    <div
+      aria-hidden="true"
+      className={styles.peek}
+      data-side={side}
+      data-stage={stage}
+      style={{ left, top, width, height }}
+    >
+      <svg
+        viewBox={side === "bottom" ? "250 0 660 355" : "470 -10 340 502"}
+        fill="none"
+        className={`${styles.avatar} ${styles.peeker}`}
+        data-looking="true"
+        data-peeking={stage === "looking" || stage === "caught"}
+        data-sleepy={peek.isSleepy && stage !== "caught"}
+        onClick={peek.onCatch}
+      >
+        {side === "bottom" ? (
+          <>
+            <Head />
+            <g transform="translate(0 -425)">
+              <Fingers x={262} />
+              <Fingers x={730} />
+            </g>
+          </>
+        ) : (
+          <g transform="rotate(12 540 430)">
+            <Head />
+          </g>
+        )}
+      </svg>
+    </div>
+  )
+}
