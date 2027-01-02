@@ -23,7 +23,8 @@ html {
 
 .sticky-nav {
   position: sticky;
-  z-index: 10;
+  /* Above the links in the timeline, which are at 10. */
+  z-index: 20;
   top: 0;
   backdrop-filter: saturate(180%) blur(20px);
   transition: background-color 0.1 ease-in-out;
