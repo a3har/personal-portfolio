@@ -73,11 +73,13 @@
 /* Asleep: head down, eyes shut, mouth closed. */
 .sleepingEyes,
 .sleepingMouth,
+.closedMouth,
 .avatar[data-activity="sleeping"] .smilingEyes {
   opacity: 0;
 }
 
 .avatar[data-activity="sleeping"] .sleepingEyes,
+.avatar[data-activity="sleeping"] .closedMouth,
 .avatar[data-activity="sleeping"] .sleepingMouth {
   opacity: 1;
 }
@@ -85,6 +87,129 @@
 .avatar[data-activity="sleeping"] .head {
   transform: translateY(14px) rotate(9deg);
   transition-duration: 1.2s;
+}
+
+/* Annoyed: each poke goes a step further, and he eases back out of it. */
+.temper,
+.leftBrow,
+.rightBrow {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s ease-in-out;
+}
+
+.temper {
+  transform-box: view-box;
+  transform-origin: 540px 430px;
+}
+
+.eyelids,
+.closedMouth,
+.flatMouth,
+.frown {
+  transition: opacity 0.15s linear;
+}
+
+.eyelids,
+.glare,
+.avatar[data-mood="5"] .leftBrow,
+.avatar[data-mood="5"] .rightBrow,
+.flatMouth,
+.frown,
+.avatar[data-mood="2"] .smilingEyes,
+.avatar[data-mood="3"] .smilingEyes,
+.avatar[data-mood="4"] .smilingEyes,
+.avatar[data-mood="5"] .smilingEyes {
+  opacity: 0;
+}
+
+.avatar[data-mood="2"] .openEyes,
+.avatar[data-mood="2"] .closedMouth,
+.avatar[data-mood="3"] .openEyes,
+.avatar[data-mood="3"] .closedMouth,
+.avatar[data-mood="4"] .openEyes,
+.avatar[data-mood="4"] .closedMouth,
+.avatar[data-mood="5"] .openEyes,
+.avatar[data-mood="2"] .flatMouth,
+.avatar[data-mood="3"] .frown,
+.avatar[data-mood="4"] .frown,
+.avatar[data-mood="5"] .glare,
+.avatar[data-mood="3"] .eyelids,
+.avatar[data-mood="4"] .eyelids {
+  opacity: 1;
+}
+
+.avatar[data-mood="3"] .leftBrow {
+  transform: translateY(8px) rotate(10deg);
+}
+
+.avatar[data-mood="3"] .rightBrow {
+  transform: translateY(8px) rotate(-10deg);
+}
+
+.avatar[data-mood="4"] .leftBrow {
+  transform: translateY(14px) rotate(20deg);
+}
+
+.avatar[data-mood="4"] .rightBrow {
+  transform: translateY(14px) rotate(-20deg);
+}
+
+.avatar[data-mood="3"] .temper {
+  transform: translateX(-6px) rotate(-3deg);
+}
+
+.avatar[data-mood="4"] .temper {
+  transform: translate(-10px, 6px) rotate(-6deg);
+}
+
+.avatar[data-mood="5"] .temper {
+  transform: translate(8px, 12px) rotate(4deg);
+}
+
+/* Bedtime: he dozes off where he sits, the bed slides in, he hops into it and
+   the blanket comes up to his chin. Waking sends it all away again. */
+.sitter,
+.headToBed,
+.besideBed {
+  transition: transform 0.3s ease-out, opacity 0.1s;
+}
+
+.sitter {
+  transform-origin: 560px 450px;
+}
+
+.avatar[data-activity="sleeping"] .sitter {
+  opacity: 0;
+  transform: translateY(230px) scale(0.78);
+  transition: transform 0.6s cubic-bezier(0.3, -0.6, 0.5, 1) 2s,
+    opacity 0.1s linear 3.4s;
+}
+
+.avatar[data-activity="sleeping"] .headToBed {
+  transform: translateY(230px);
+  transition: transform 0.6s cubic-bezier(0.3, -0.6, 0.5, 1) 2s;
+}
+
+.avatar[data-activity="sleeping"] .besideBed {
+  transform: translateX(130px);
+  transition: transform 0.6s ease-out 1.4s;
+}
+
+.bed {
+  animation: bedIn 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.1) 1.2s both;
+}
+
+.blanket {
+  animation: tuckIn 0.8s ease-out 2.6s both;
+}
+
+.bedside[data-leaving="true"] .bed {
+  animation: bedOut 0.45s ease-in 0.2s both;
+}
+
+.bedside[data-leaving="true"] .blanket {
+  animation: untuck 0.2s ease-in both;
 }
 
 .z {
@@ -200,6 +325,38 @@
   }
 }
 
+@keyframes bedIn {
+  from {
+    opacity: 0;
+    transform: translateX(1500px);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes bedOut {
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(1500px);
+  }
+}
+
+@keyframes tuckIn {
+  from {
+    transform: translateY(1000px);
+  }
+}
+
+@keyframes untuck {
+  to {
+    transform: translateY(1000px);
+  }
+}
+
 /* Stays below the menu bar, which would cut the letters off. */
 @keyframes doze {
   0% {
@@ -292,11 +449,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .avatar *,
-  .avatar[data-activity="guitar"] .nod,
-  .avatar[data-playing="true"] .strumHand {
-    animation: none;
-    transition: none;
+  .avatar * {
+    animation: none !important;
+    transition: none !important;
   }
 
   .note,

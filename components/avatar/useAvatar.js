@@ -11,8 +11,11 @@ const NIGHT_SLEEP_AFTER_MS = 10000
 const WAVE_FOR_MS = 2800
 const HOLD_GUITAR_FOR_MS = 12000
 const GLASSES_OFF_FOR_MS = 3500
-// A pause this long and the pokes start again from the first.
-const FORGET_POKES_AFTER_MS = 6000
+// Poking annoys him a little more each time. Left alone, he calms down a step
+// at a time.
+const FED_UP = 5
+const CALM_DOWN_MS = 2200
+const STAY_FED_UP_MS = 4500
 // Where the face sits in the drawing, as a fraction of its width and height.
 const FACE = { x: 0.46, y: 0.13 }
 
@@ -73,7 +76,7 @@ export function useAvatar({ isPlaying }) {
   const [isPeeking, peek] = useTemporary(LOOK_FOR_MS)
   const [isDozing, setIsDozing] = useState(false)
   const [chord, setChord] = useState(null)
-  const pokes = useRef({ count: 0, at: 0 })
+  const [mood, setMood] = useState(0)
 
   // Music keeps him up.
   const isAsleep = isDozing && !isPlaying && !isHolding
@@ -86,6 +89,15 @@ export function useAvatar({ isPlaying }) {
     move(leftBrowRef, 1100, "none", up, up, "none")
     move(rightBrowRef, 1100, "none", up, up, "none")
   }, [])
+
+  useEffect(() => {
+    if (mood === 0) return
+    const timer = setTimeout(
+      () => setMood(mood - 1),
+      mood === FED_UP ? STAY_FED_UP_MS : CALM_DOWN_MS
+    )
+    return () => clearTimeout(timer)
+  }, [mood])
 
   // At night he is already asleep when you arrive. Otherwise he says hello,
   // once per visit.
@@ -171,41 +183,40 @@ export function useAvatar({ isPlaying }) {
     peek()
     if (isAsleep) {
       wakeUp()
+      // Nobody likes being woken up.
+      setMood(3)
       return
     }
     if (glassesOff) return
 
-    const now = Date.now()
-    const isFresh = now - pokes.current.at > FORGET_POKES_AFTER_MS
-    const count = isFresh ? 1 : pokes.current.count + 1
-    pokes.current = { count, at: now }
+    const next = Math.min(mood + 1, FED_UP)
+    setMood(next)
 
     const shut = "scaleY(0.08)"
-    if (count === 1) {
+    if (next === 1) {
+      // Surprised: a blink and a small flinch.
       move(blinkRef, 420, "none", shut, "none", shut, "none")
-    } else if (count === 2) {
-      const up = "translateY(-40px) rotate(-3deg)"
-      move(leftBrowRef, 1300, "none", up, up, up, "none")
-    } else if (count === 3) {
-      const left = "rotate(-7deg)"
-      const right = "rotate(7deg)"
-      move(headRef, 650, "none", left, right, left, right, "none")
-    } else if (count === 4) {
-      const lean = "rotate(3deg)"
-      move(bodyRef, 500, "none", lean, "rotate(-1deg)", "none")
-      const up = "translateY(-34px)"
-      move(leftBrowRef, 900, "none", up, up, "none")
-      move(rightBrowRef, 900, "none", up, up, "none")
+      const back = "translateX(-10px) rotate(-3deg)"
+      move(headRef, 700, "none", back, back, "none")
+    } else if (next === 2) {
+      // "Really?"
+      const up = "translateY(-36px) rotate(-3deg)"
+      move(leftBrowRef, 1500, "none", up, up, up, "none")
+    } else if (next === 3) {
+      // Pulls away, with a slow blink.
+      const away = "translateX(-22px) rotate(-6deg)"
+      move(headRef, 1100, "none", away, away, "none")
+      move(blinkRef, 800, "none", shut, shut, "none")
+    } else if (next === 4) {
+      // A long sigh and a shake of the head.
+      const breath = "translateY(-20px) scaleY(1.012)"
+      move(bodyRef, 1600, "none", breath, breath, "translateY(8px)", "none")
+      const [left, right] = ["rotate(-5deg)", "rotate(4deg)"]
+      move(headRef, 1600, "none", left, right, left, right, "none")
     } else {
-      pokes.current = { count: 0, at: 0 }
-      move(
-        headRef,
-        400,
-        "none",
-        "translateY(-20px)",
-        "translateY(14px)",
-        "none"
-      )
+      // That's enough: he snaps round so fast the glasses come off.
+      const snap = "translate(14px, 10px) rotate(9deg)"
+      move(headRef, 600, "none", "rotate(-6deg)", snap, snap, "none")
       if (!prefersStill()) dropGlasses()
     }
   }
@@ -214,6 +225,7 @@ export function useAvatar({ isPlaying }) {
     if (isDozing) wakeUp()
     hold()
     look()
+    setMood(0)
     setChord({ name: strum(), id: Date.now() })
     move(headRef, 480, "none", "translateY(12px) rotate(5deg)", "none")
     move(strumRef, 320, "rotate(12deg)", "rotate(-12deg)", "none")
@@ -244,6 +256,7 @@ export function useAvatar({ isPlaying }) {
     glassesOff,
     isLooking,
     isPeeking,
+    mood,
     poke,
     strumGuitar,
     time,

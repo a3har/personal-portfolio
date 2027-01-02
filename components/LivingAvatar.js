@@ -1,7 +1,9 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import useSWR from "swr"
 
 import {
+  BedBack,
+  BedFront,
   Body,
   Coffee,
   Defs,
@@ -26,7 +28,7 @@ const DRAWING_OF = {
   coffee: "drinking coffee",
   laptop: "working on a laptop",
   guitar: "playing the guitar",
-  sleeping: "asleep",
+  sleeping: "asleep in bed",
 }
 
 const CAPTIONS = {
@@ -37,12 +39,30 @@ const CAPTIONS = {
   guitar: "Guitar time",
 }
 
-const captionFor = (activity, part) =>
-  activity === "sleeping"
-    ? part === "night"
-      ? "Fast asleep"
-      : "Nodded off"
-    : CAPTIONS[activity]
+const captionFor = (activity, part, mood) => {
+  if (activity === "sleeping") {
+    return part === "night" ? "Fast asleep" : "Having a nap"
+  }
+  if (mood >= 5) return "Very annoyed"
+  if (mood >= 3) return "Getting annoyed"
+  return CAPTIONS[activity]
+}
+
+// How long the bed takes to slide away again.
+const BED_LEAVES_IN_MS = 650
+
+function useBed(isSleeping) {
+  const [isHere, setIsHere] = useState(false)
+  useEffect(() => {
+    if (isSleeping) {
+      setIsHere(true)
+      return
+    }
+    const timer = setTimeout(() => setIsHere(false), BED_LEAVES_IN_MS)
+    return () => clearTimeout(timer)
+  }, [isSleeping])
+  return isSleeping || isHere
+}
 
 const buttonProps = (label, onPress) => ({
   role: "button",
@@ -69,11 +89,14 @@ export default function LivingAvatar({ className = "" }) {
     glassesOff,
     isLooking,
     isPeeking,
+    mood,
     poke,
     strumGuitar,
     time,
   } = useAvatar({ isPlaying })
 
+  const isSleeping = activity === "sleeping"
+  const hasBed = useBed(isSleeping)
   const hasGuitar = activity === "guitar"
   const hasRaisedArm = activity === "waving" || activity === "coffee"
 
@@ -107,24 +130,35 @@ export default function LivingAvatar({ className = "" }) {
         data-looking={isLooking && activity !== "sleeping"}
         data-playing={isPlaying}
         data-peeking={isPeeking}
+        data-mood={isSleeping ? 0 : mood}
         data-glasses={glassesOff ? "off" : "on"}
       >
         <Defs />
 
         {!hasGuitar && (
           <g {...guitarButton}>
-            <LeaningGuitar />
+            <g className={styles.besideBed}>
+              <LeaningGuitar />
+            </g>
+          </g>
+        )}
+
+        {hasBed && (
+          <g className={styles.bedside} data-leaving={!isSleeping}>
+            <BedBack />
           </g>
         )}
 
         <g ref={refs.bodyRef} className={styles.body}>
-          <g onClick={poke} className={styles.button}>
-            {hasGuitar && <GuitarArm />}
-            {hasRaisedArm && <RaisedArm waving={activity === "waving"} />}
-            <Body hideArm={hasGuitar || hasRaisedArm} />
-            {activity === "waving" && <WavingHand />}
-            {activity === "coffee" && <Coffee />}
-            {activity === "laptop" && <Laptop />}
+          <g className={styles.sitter}>
+            <g onClick={poke} className={styles.button}>
+              {hasGuitar && <GuitarArm />}
+              {hasRaisedArm && <RaisedArm waving={activity === "waving"} />}
+              <Body hideArm={hasGuitar || hasRaisedArm} />
+              {activity === "waving" && <WavingHand />}
+              {activity === "coffee" && <Coffee />}
+              {activity === "laptop" && <Laptop />}
+            </g>
           </g>
 
           {hasGuitar && (
@@ -134,19 +168,32 @@ export default function LivingAvatar({ className = "" }) {
           )}
 
           <g {...buttonProps("Poke Azhar", poke)}>
-            <g className={styles.nod}>
-              <g ref={refs.headRef} className={styles.react}>
-                <Head
-                  blinkRef={refs.blinkRef}
-                  leftBrowRef={refs.leftBrowRef}
-                  rightBrowRef={refs.rightBrowRef}
-                />
+            <g className={styles.headToBed}>
+              {" "}
+              <g className={styles.nod}>
+                <g ref={refs.headRef} className={styles.react}>
+                  <Head
+                    blinkRef={refs.blinkRef}
+                    leftBrowRef={refs.leftBrowRef}
+                    rightBrowRef={refs.rightBrowRef}
+                  />
+                </g>
               </g>
             </g>
           </g>
         </g>
 
-        {activity === "sleeping" && <Zs />}
+        {hasBed && (
+          <g
+            className={`${styles.bedside} ${styles.button}`}
+            data-leaving={!isSleeping}
+            onClick={poke}
+          >
+            <BedFront />
+          </g>
+        )}
+
+        {isSleeping && <Zs />}
 
         <g className="text-black dark:text-white">
           {isPlaying && (
@@ -195,7 +242,11 @@ export default function LivingAvatar({ className = "" }) {
           </a>
         ) : (
           time &&
-          `${time.clock} in Kozhikode. ${captionFor(activity, time.part)}.`
+          `${time.clock} in Kozhikode. ${captionFor(
+            activity,
+            time.part,
+            mood
+          )}.`
         )}
       </p>
     </div>

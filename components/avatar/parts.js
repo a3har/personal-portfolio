@@ -279,12 +279,101 @@ export const Laptop = () => (
   </g>
 )
 
+// The part of the bed behind him.
+export const BedBack = () => (
+  <g className={styles.bed}>
+    <path
+      d="M78 1700V470Q78 392 156 392H1149Q1227 392 1227 470V1700Z"
+      {...line}
+      fill="white"
+    />
+    <path
+      d="M140 700V500Q140 454 186 454H1119Q1165 454 1165 500V700"
+      {...line}
+    />
+    <path
+      d="M236 420C214 372 262 340 330 352C470 334 720 334 850 352C922 340 968 372 944 420C962 500 962 600 944 680C968 730 922 760 850 748H330C262 760 214 730 236 680C218 600 218 500 236 420Z"
+      {...line}
+      fill="white"
+    />
+    <path
+      d="M262 392L300 432M918 392L880 432M268 540L304 548M912 540L876 548"
+      {...line}
+      strokeWidth="12"
+    />
+  </g>
+)
+
+const Fingers = ({ x }) => (
+  <path
+    transform={`translate(${x} 0)`}
+    d="M0 700C-4 660 40 656 42 690C44 652 88 652 88 690C90 654 132 656 130 692C134 664 168 668 166 702V752C164 786 130 784 128 756C124 790 88 790 86 758C82 790 44 790 42 756C36 784 2 782 0 750ZM42 690V756M88 690V758M130 692V756"
+    {...line}
+    strokeWidth="14"
+    fill="white"
+  />
+)
+
+// The blanket comes up from behind the foot of the bed, which stays in front.
+export const BedFront = () => (
+  <>
+    <clipPath id="avatar-blanket">
+      <path d="M-200 0H1505V1640H-200Z" />
+    </clipPath>
+    <g clipPath="url(#avatar-blanket)">
+      <g className={styles.blanket}>
+        <path
+          d="M52 760C200 716 400 700 590 700C790 700 1080 716 1253 760L1268 1700H37Z"
+          {...line}
+          fill="white"
+        />
+        {/* Two wide stripes, bending over him. */}
+        <path
+          d="M48 1010C300 950 980 950 1257 1010L1259 1100C980 1040 300 1040 46 1100ZM44 1190C300 1130 980 1130 1260 1190L1261 1230C980 1170 300 1170 43 1230Z"
+          fill="black"
+        />
+        {/* His feet. */}
+        <path
+          d="M400 1660C396 1500 430 1420 500 1420C570 1420 600 1480 610 1560C624 1480 660 1420 730 1420C800 1420 834 1500 830 1660"
+          {...line}
+        />
+        <path
+          d="M330 1330C310 1400 306 1480 312 1560M900 1330C922 1400 926 1480 918 1560"
+          {...line}
+          strokeWidth="12"
+        />
+        {/* The sheet, folded over the top. */}
+        <path
+          d="M52 760C200 716 400 690 590 690C790 690 1080 716 1253 760L1257 890C1080 846 790 830 590 830C400 830 200 846 48 890Z"
+          {...line}
+          fill="white"
+        />
+        <Fingers x={290} />
+        <Fingers x={760} />
+      </g>
+    </g>
+    <g className={styles.bed}>
+      <path
+        d="M70 1790H150V1890H70ZM1155 1790H1235V1890H1155Z"
+        {...line}
+        fill="white"
+      />
+      <path
+        d="M36 1640Q36 1590 86 1590H1219Q1269 1590 1269 1640V1810H36Z"
+        {...line}
+        fill="white"
+      />
+      <path d="M96 1700H1209" {...line} strokeWidth="12" />
+    </g>
+  </>
+)
+
 export const Zs = () => (
   <g className="text-black dark:text-white">
     {[0, 1, 2].map((i) => (
       <g
         key={i}
-        transform={`translate(${810 + i * 65} ${330 - i * 55}) scale(${
+        transform={`translate(${820 + i * 70} ${280 - i * 50}) scale(${
           0.9 + i * 0.25
         })`}
       >
@@ -308,65 +397,83 @@ const RIGHT_LENS =
 
 export const Head = ({ blinkRef, leftBrowRef, rightBrowRef }) => (
   <g className={styles.head}>
-    <path fill="white" fillRule="evenodd" d={FACE_FILL} />
-    <path fill="black" fillRule="evenodd" d={HEAD_LINES} />
-    <path fill="black" fillRule="evenodd" d={FACE_DETAILS} />
-    <path ref={leftBrowRef} fill="black" d={LEFT_BROW} />
-    <path ref={rightBrowRef} fill="black" d={RIGHT_BROW} />
-    <path className={styles.smilingEyes} fill="black" d={SMILING_EYES} />
-    <path
-      className={styles.sleepingEyes}
-      d="M520 256Q546 284 572 256M650 256Q668 280 686 256"
-      {...line}
-      strokeWidth="13"
-    />
-    <g className={styles.openEyes} fill="black">
-      <g ref={blinkRef}>
-        <g className={styles.blink}>
-          <ellipse
-            className={styles.leftEye}
-            cx="546"
-            cy="262"
-            rx="15"
-            ry="20"
-          />
-          <ellipse
-            className={styles.rightEye}
-            cx="671"
-            cy="260"
-            rx="12"
-            ry="18"
-          />
+    <g className={styles.temper}>
+      <path fill="white" fillRule="evenodd" d={FACE_FILL} />
+      <path fill="black" fillRule="evenodd" d={HEAD_LINES} />
+      <path fill="black" fillRule="evenodd" d={FACE_DETAILS} />
+      <path className={styles.smilingEyes} fill="black" d={SMILING_EYES} />
+      <path
+        className={styles.sleepingEyes}
+        d="M520 256Q546 284 572 256M650 256Q668 280 686 256"
+        {...line}
+        strokeWidth="13"
+      />
+      <g className={styles.openEyes} fill="black">
+        <g ref={blinkRef}>
+          <g className={styles.blink}>
+            <ellipse
+              className={styles.leftEye}
+              cx="546"
+              cy="262"
+              rx="15"
+              ry="20"
+            />
+            <ellipse
+              className={styles.rightEye}
+              cx="671"
+              cy="260"
+              rx="12"
+              ry="18"
+            />
+          </g>
         </g>
       </g>
-    </g>
-    <path fill="black" fillRule="evenodd" d={BEARD} />
-    {/* Asleep: the grin closes to a small, contented smile. */}
-    <g className={styles.sleepingMouth}>
+      {/* Heavy eyelids, for when he has had enough. */}
+      <g className={styles.eyelids}>
+        <path d="M508 226H588V254H508ZM640 226H696V254H640Z" fill="white" />
+        <path
+          d="M516 250Q546 244 578 254M648 254Q668 246 690 250"
+          {...line}
+          strokeWidth="12"
+        />
+      </g>
+      {/* Fed up: brows pulled down hard over the eyes. */}
+      <g className={styles.glare}>
+        <path d="M506 222H586V264L506 234ZM640 264V222H698V236Z" fill="white" />
+        <path d="M512 216L584 246M646 246L698 218" {...line} strokeWidth="20" />
+      </g>
+      <g className={styles.leftBrow}>
+        <path ref={leftBrowRef} fill="black" d={LEFT_BROW} />
+      </g>
+      <g className={styles.rightBrow}>
+        <path ref={rightBrowRef} fill="black" d={RIGHT_BROW} />
+      </g>
+      <path fill="black" fillRule="evenodd" d={BEARD} />
+      {/* The grin closes when he's asleep or annoyed. */}
       <path
+        className={styles.closedMouth}
         d="M512 362C514 322 560 314 604 316C650 314 696 330 696 366C694 398 652 410 604 408C556 406 512 398 512 362Z"
         fill="black"
       />
-      <path
-        d="M566 358Q606 384 646 352"
-        {...line}
-        stroke="white"
-        strokeWidth="11"
-      />
-    </g>
-    <g className={styles.glasses}>
-      <g className={styles.shades}>
-        <path d={LEFT_LENS} fill="black" stroke="white" strokeWidth="14" />
-        <path d={RIGHT_LENS} fill="black" stroke="white" strokeWidth="14" />
-        <path
-          className={styles.glint}
-          d="M506 262L540 226M530 270L562 236M662 250L684 224"
-          {...line}
-          stroke="white"
-          strokeWidth="8"
-        />
+      <g {...line} stroke="white" strokeWidth="11">
+        <path className={styles.sleepingMouth} d="M566 358Q606 384 646 352" />
+        <path className={styles.flatMouth} d="M568 364Q606 362 646 352" />
+        <path className={styles.frown} d="M566 376Q602 342 646 366" />
       </g>
-      <path fill="black" fillRule="evenodd" d={GLASSES} />
+      <g className={styles.glasses}>
+        <g className={styles.shades}>
+          <path d={LEFT_LENS} fill="black" stroke="white" strokeWidth="14" />
+          <path d={RIGHT_LENS} fill="black" stroke="white" strokeWidth="14" />
+          <path
+            className={styles.glint}
+            d="M506 262L540 226M530 270L562 236M662 250L684 224"
+            {...line}
+            stroke="white"
+            strokeWidth="8"
+          />
+        </g>
+        <path fill="black" fillRule="evenodd" d={GLASSES} />
+      </g>
     </g>
   </g>
 )
