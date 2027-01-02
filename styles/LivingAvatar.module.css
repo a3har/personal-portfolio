@@ -48,7 +48,114 @@
     rotate(calc(var(--look-x) * 4deg));
 }
 
-/* Guitar: only on the page while Spotify is playing. */
+/* Things you can tap. */
+.button {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* One-off movements pivot here. */
+.react {
+  transform-origin: 540px 430px;
+}
+
+.body {
+  transform-origin: 600px 1800px;
+}
+
+/* Asleep: head down, eyes shut, mouth open. */
+.sleepingEyes,
+.sleepingMouth,
+.avatar[data-activity="sleeping"] .smilingEyes {
+  opacity: 0;
+}
+
+.avatar[data-activity="sleeping"] .sleepingEyes,
+.avatar[data-activity="sleeping"] .sleepingMouth {
+  opacity: 1;
+}
+
+.avatar[data-activity="sleeping"] .head {
+  transform: translateY(14px) rotate(9deg);
+  transition-duration: 1.2s;
+}
+
+.breath {
+  transform-origin: 612px 362px;
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+.z {
+  opacity: 0;
+  animation: float 3.2s ease-out infinite;
+}
+
+/* Dark mode puts tinted lenses in the glasses. Their glint follows the cursor,
+   and a poke makes him lift them for a look at you. */
+.glasses {
+  transform-box: view-box;
+  transform-origin: 600px 262px;
+  transition: transform 0.35s ease-out;
+}
+
+.shades {
+  opacity: 0;
+  transform: translateY(-60px);
+  transition: opacity 0.25s, transform 0.45s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+
+:global(.dark) .shades {
+  opacity: 1;
+  transform: none;
+}
+
+.glint {
+  transition: transform 0.12s ease-out;
+}
+
+.avatar[data-looking="true"] .glint {
+  transform: translate(calc(var(--look-x) * 24px), calc(var(--look-y) * 16px));
+}
+
+:global(.dark) .avatar[data-peeking="true"] .glasses {
+  transform: translateY(-112px) rotate(-3deg);
+}
+
+.avatar[data-glasses="off"] .glasses.glasses.glasses {
+  transform: translate(330px, 1160px) rotate(14deg);
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.9, 0.7);
+}
+
+/* Waving hello, and the morning coffee. */
+.waveArm {
+  transform-origin: 886px 880px;
+  animation: wave 0.45s ease-in-out infinite alternate;
+}
+
+.sip {
+  animation: pickUp 0.45s ease-out;
+}
+
+.steam {
+  opacity: 0;
+  animation: steam 2.4s ease-in-out infinite;
+}
+
+/* The chord you just played. */
+.chord {
+  font: 700 120px Inter, sans-serif;
+  opacity: 0;
+  animation: float 1.6s ease-out;
+}
+
+/* Guitar: his own in the evening, or whenever you or Spotify play. */
 .guitar {
   animation: pickUp 0.45s ease-out;
 }
@@ -57,13 +164,21 @@
   transform-origin: 540px 430px;
 }
 
+.avatar[data-activity="guitar"] .nod {
+  animation: nod 2.4s ease-in-out infinite alternate;
+}
+
 .avatar[data-playing="true"] .nod {
   animation: nod 1.2s ease-in-out infinite alternate;
 }
 
 .strumHand {
   transform-origin: 490px 1060px;
-  animation: strum 0.6s ease-in-out infinite alternate;
+  animation: strum 1.2s ease-in-out infinite alternate;
+}
+
+.avatar[data-playing="true"] .strumHand {
+  animation-duration: 0.6s;
 }
 
 .fretHand {
@@ -87,6 +202,35 @@
   }
   97% {
     transform: scaleY(0.1);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+
+@keyframes wave {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(14deg);
   }
 }
 
@@ -144,12 +288,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .avatar *,
-  .avatar[data-playing="true"] .nod {
+  .avatar[data-activity="guitar"] .nod,
+  .avatar[data-playing="true"] .strumHand {
     animation: none;
     transition: none;
   }
 
-  .note {
+  .note,
+  .z,
+  .steam,
+  .chord {
     opacity: 1;
   }
 }
