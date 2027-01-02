@@ -85,6 +85,7 @@ export default function projects() {
 
         <ProjectDemo
           title="Rent Rover"
+          story="rent-rover"
           Icon={Icons.RentRover}
           tags={["React", "Frontend", "UI Design"]}
           color={PURPLE}
