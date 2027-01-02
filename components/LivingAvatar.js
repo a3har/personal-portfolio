@@ -126,6 +126,7 @@ export default function LivingAvatar({ className = "" }) {
         role="group"
         aria-label={`Drawing of Azhar ${DRAWING_OF[activity]}`}
         className={`${styles.avatar} ${className}`}
+        data-living-avatar
         data-activity={activity}
         data-looking={isLooking && activity !== "sleeping"}
         data-playing={isPlaying}
