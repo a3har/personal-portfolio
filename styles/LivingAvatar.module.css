@@ -48,7 +48,234 @@
     rotate(calc(var(--look-x) * 4deg));
 }
 
-/* Guitar: only on the page while Spotify is playing. */
+/* Things you can tap. */
+.button {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* One-off movements pivot here. */
+.react {
+  transform-origin: 540px 430px;
+}
+
+.body {
+  transform-origin: 600px 1800px;
+}
+
+/* Asleep: head down, eyes shut, mouth closed. */
+.sleepingEyes,
+.sleepingMouth,
+.closedMouth,
+.avatar[data-activity="sleeping"] .smilingEyes {
+  opacity: 0;
+}
+
+.avatar[data-activity="sleeping"] .sleepingEyes,
+.avatar[data-activity="sleeping"] .closedMouth,
+.avatar[data-activity="sleeping"] .sleepingMouth {
+  opacity: 1;
+}
+
+.avatar[data-activity="sleeping"] .head {
+  transform: translateY(14px) rotate(9deg);
+  transition-duration: 1.2s;
+}
+
+/* Annoyed: each poke goes a step further, and he eases back out of it. */
+.temper,
+.leftBrow,
+.rightBrow {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s ease-in-out;
+}
+
+.temper {
+  transform-box: view-box;
+  transform-origin: 540px 430px;
+}
+
+.eyelids,
+.closedMouth,
+.flatMouth,
+.frown {
+  transition: opacity 0.15s linear;
+}
+
+.eyelids,
+.glare,
+.avatar[data-mood="5"] .leftBrow,
+.avatar[data-mood="5"] .rightBrow,
+.flatMouth,
+.frown,
+.avatar[data-mood="2"] .smilingEyes,
+.avatar[data-mood="3"] .smilingEyes,
+.avatar[data-mood="4"] .smilingEyes,
+.avatar[data-mood="5"] .smilingEyes {
+  opacity: 0;
+}
+
+.avatar[data-mood="2"] .openEyes,
+.avatar[data-mood="2"] .closedMouth,
+.avatar[data-mood="3"] .openEyes,
+.avatar[data-mood="3"] .closedMouth,
+.avatar[data-mood="4"] .openEyes,
+.avatar[data-mood="4"] .closedMouth,
+.avatar[data-mood="5"] .openEyes,
+.avatar[data-mood="2"] .flatMouth,
+.avatar[data-mood="3"] .frown,
+.avatar[data-mood="4"] .frown,
+.avatar[data-mood="5"] .glare,
+.avatar[data-mood="3"] .eyelids,
+.avatar[data-mood="4"] .eyelids {
+  opacity: 1;
+}
+
+.avatar[data-mood="3"] .leftBrow {
+  transform: translateY(8px) rotate(10deg);
+}
+
+.avatar[data-mood="3"] .rightBrow {
+  transform: translateY(8px) rotate(-10deg);
+}
+
+.avatar[data-mood="4"] .leftBrow {
+  transform: translateY(14px) rotate(20deg);
+}
+
+.avatar[data-mood="4"] .rightBrow {
+  transform: translateY(14px) rotate(-20deg);
+}
+
+.avatar[data-mood="3"] .temper {
+  transform: translateX(-6px) rotate(-3deg);
+}
+
+.avatar[data-mood="4"] .temper {
+  transform: translate(-10px, 6px) rotate(-6deg);
+}
+
+.avatar[data-mood="5"] .temper {
+  transform: translate(8px, 12px) rotate(4deg);
+}
+
+/* Bedtime: he dozes off where he sits, the bed slides in, he hops into it and
+   the blanket comes up to his chin. Waking sends it all away again. */
+.sitter,
+.headToBed,
+.besideBed {
+  transition: transform 0.3s ease-out, opacity 0.1s;
+}
+
+.sitter {
+  transform-origin: 560px 450px;
+}
+
+.avatar[data-activity="sleeping"] .sitter {
+  opacity: 0;
+  transform: translateY(230px) scale(0.78);
+  transition: transform 0.6s cubic-bezier(0.3, -0.6, 0.5, 1) 2s,
+    opacity 0.1s linear 3.4s;
+}
+
+.avatar[data-activity="sleeping"] .headToBed {
+  transform: translateY(230px);
+  transition: transform 0.6s cubic-bezier(0.3, -0.6, 0.5, 1) 2s;
+}
+
+.avatar[data-activity="sleeping"] .besideBed {
+  transform: translateX(130px);
+  transition: transform 0.6s ease-out 1.4s;
+}
+
+.bed {
+  animation: bedIn 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.1) 1.2s both;
+}
+
+.blanket {
+  animation: tuckIn 0.8s ease-out 2.6s both;
+}
+
+.bedside[data-leaving="true"] .bed {
+  animation: bedOut 0.45s ease-in 0.2s both;
+}
+
+.bedside[data-leaving="true"] .blanket {
+  animation: untuck 0.2s ease-in both;
+}
+
+.z {
+  opacity: 0;
+  animation: doze 3.2s ease-out infinite;
+}
+
+/* Dark mode puts tinted lenses in the glasses. Their glint follows the cursor,
+   and a poke makes him lift them for a look at you. */
+.glasses {
+  transform-box: view-box;
+  transform-origin: 600px 262px;
+  transition: transform 0.35s ease-out;
+}
+
+.shades {
+  opacity: 0;
+  transform: translateY(-60px);
+  transition: opacity 0.25s, transform 0.45s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+
+:global(.dark) .shades {
+  opacity: 1;
+  transform: none;
+}
+
+.glint {
+  transition: transform 0.12s ease-out;
+}
+
+.avatar[data-looking="true"] .glint {
+  transform: translate(calc(var(--look-x) * 24px), calc(var(--look-y) * 16px));
+}
+
+:global(.dark) .avatar[data-peeking="true"] .glasses {
+  transform: translateY(-112px) rotate(-3deg);
+}
+
+.avatar[data-glasses="off"] .glasses.glasses.glasses {
+  transform: translate(330px, 1160px) rotate(14deg);
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.9, 0.7);
+}
+
+/* Waving hello, and the morning coffee. */
+.waveArm {
+  transform-origin: 886px 880px;
+  animation: wave 0.45s ease-in-out infinite alternate;
+}
+
+.sip {
+  animation: pickUp 0.45s ease-out;
+}
+
+.steam {
+  opacity: 0;
+  animation: steam 2.4s ease-in-out infinite;
+}
+
+/* The chord you just played. */
+.chord {
+  font: 700 120px Inter, sans-serif;
+  opacity: 0;
+  animation: float 1.6s ease-out;
+}
+
+/* Guitar: his own in the evening, or whenever you or Spotify play. */
 .guitar {
   animation: pickUp 0.45s ease-out;
 }
@@ -57,13 +284,21 @@
   transform-origin: 540px 430px;
 }
 
+.avatar[data-activity="guitar"] .nod {
+  animation: nod 2.4s ease-in-out infinite alternate;
+}
+
 .avatar[data-playing="true"] .nod {
   animation: nod 1.2s ease-in-out infinite alternate;
 }
 
 .strumHand {
   transform-origin: 490px 1060px;
-  animation: strum 0.6s ease-in-out infinite alternate;
+  animation: strum 1.2s ease-in-out infinite alternate;
+}
+
+.avatar[data-playing="true"] .strumHand {
+  animation-duration: 0.6s;
 }
 
 .fretHand {
@@ -87,6 +322,77 @@
   }
   97% {
     transform: scaleY(0.1);
+  }
+}
+
+@keyframes bedIn {
+  from {
+    opacity: 0;
+    transform: translateX(1500px);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes bedOut {
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(1500px);
+  }
+}
+
+@keyframes tuckIn {
+  from {
+    transform: translateY(1000px);
+  }
+}
+
+@keyframes untuck {
+  to {
+    transform: translateY(1000px);
+  }
+}
+
+/* Stays below the menu bar, which would cut the letters off. */
+@keyframes doze {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) rotate(-8deg);
+  }
+  25%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) rotate(10deg);
+  }
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+
+@keyframes wave {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(14deg);
   }
 }
 
@@ -143,13 +449,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .avatar *,
-  .avatar[data-playing="true"] .nod {
-    animation: none;
-    transition: none;
+  .avatar * {
+    animation: none !important;
+    transition: none !important;
   }
 
-  .note {
+  .note,
+  .z,
+  .steam,
+  .chord {
     opacity: 1;
   }
 }
