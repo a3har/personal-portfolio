@@ -11,7 +11,7 @@ const TIME_BETWEEN_MS = [12000, 20000]
 // A scare keeps him away a little longer.
 const AFTER_SCARE_MS = 20000
 // If the page moved before he got a proper look.
-const AFTER_INTERRUPTION_MS = 4000
+const AFTER_INTERRUPTION_MS = 2000
 // If it's a bad moment, look again this much later.
 const TRY_AGAIN_MS = 1000
 // Scrolling has to have stopped for this long.
