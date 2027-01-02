@@ -6,11 +6,12 @@ import { findEmptySpot } from "@/lib/findEmptySpot"
 import { getKozhikodeTime } from "@/lib/kozhikode"
 import styles from "@/styles/LivingAvatar.module.css"
 
-const FIRST_PEEK_MS = 6000
-const TIME_BETWEEN_MS = [25000, 45000]
+const FIRST_PEEK_MS = 5000
+const TIME_BETWEEN_MS = [12000, 20000]
+// A scare keeps him away a little longer.
+const AFTER_SCARE_MS = 20000
 // If the page moved before he got a proper look.
-const AFTER_INTERRUPTION_MS = 5000
-const MOST_PEEKS_PER_PAGE = 4
+const AFTER_INTERRUPTION_MS = 4000
 // If it's a bad moment, look again this much later.
 const TRY_AGAIN_MS = 1000
 // Scrolling has to have stopped for this long.
@@ -25,7 +26,9 @@ const PEEP_MS = 900
 const LOOK_MS = 3600
 // Long enough to count as having been seen.
 const GLIMPSE_MS = 1000
-const CAUGHT_MS = 450
+// Touched: he freezes and shakes, then bolts.
+const SCARED_MS = 750
+const FLEE_MS = 450
 const LEAVE_MS = 500
 
 const LARGE = {
@@ -64,7 +67,6 @@ export default function AvatarPeek() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     let timer
-    let count = 0
     let isOut = false
     let hasLooked = false
     let lastMoved = 0
@@ -75,18 +77,19 @@ export default function AvatarPeek() {
       timer = setTimeout(action, ms)
     }
 
+    const show = (stage) =>
+      setPeek((current) => current && { ...current, stage })
+
     const leave = () => {
       if (!isOut) return
       isOut = false
-      setPeek((current) => current && { ...current, stage: "leaving" })
+      show("leaving")
       later(() => {
         setPeek(null)
         if (!hasLooked) {
           later(tryToPeek, AFTER_INTERRUPTION_MS)
           return
         }
-        count += 1
-        if (count >= MOST_PEEKS_PER_PAGE) return
         const [least, most] = TIME_BETWEEN_MS
         later(tryToPeek, least + Math.random() * (most - least))
       }, LEAVE_MS)
@@ -112,15 +115,19 @@ export default function AvatarPeek() {
         spot,
         isSleepy,
         stage: "hidden",
-        onCatch: () => {
+        onTouch: () => {
           if (!isOut) return
-          hasLooked = true
-          setPeek((current) => current && { ...current, stage: "caught" })
-          later(leave, CAUGHT_MS)
+          isOut = false
+          show("scared")
+          later(() => {
+            show("fleeing")
+            later(() => {
+              setPeek(null)
+              later(tryToPeek, AFTER_SCARE_MS)
+            }, FLEE_MS)
+          }, SCARED_MS)
         },
       })
-      const show = (stage) =>
-        setPeek((current) => current && { ...current, stage })
       later(() => {
         show("peeping")
         later(() => {
@@ -163,6 +170,7 @@ export default function AvatarPeek() {
   if (!peek) return null
   const { spot, stage } = peek
   const { side, left, top, width, height } = spot
+  const isScared = stage === "scared" || stage === "fleeing"
 
   return (
     <div
@@ -177,24 +185,37 @@ export default function AvatarPeek() {
         fill="none"
         className={`${styles.avatar} ${styles.peeker}`}
         data-looking="true"
-        data-peeking={stage === "looking" || stage === "caught"}
-        data-sleepy={peek.isSleepy && stage !== "caught"}
-        onClick={peek.onCatch}
+        data-peeking={stage === "looking" || isScared}
+        data-sleepy={peek.isSleepy && !isScared}
+        data-scared={isScared}
+        onPointerDown={peek.onTouch}
       >
-        {side === "bottom" ? (
-          <>
-            <Head />
-            <g transform="translate(0 -425)">
-              <Fingers x={262} />
-              <Fingers x={730} />
+        <g className={styles.shiver}>
+          {side === "bottom" ? (
+            <>
+              <Head />
+              <g transform="translate(0 -425)">
+                <Fingers x={262} />
+                <Fingers x={730} />
+              </g>
+            </>
+          ) : (
+            <g transform="rotate(12 540 430)">
+              <Head />
             </g>
-          </>
-        ) : (
-          <g transform="rotate(12 540 430)">
-            <Head />
-          </g>
-        )}
+          )}
+        </g>
       </svg>
+      {stage === "fleeing" && (
+        <svg viewBox="0 0 40 60" className={styles.dash}>
+          <path
+            d="M2 12H30M2 30H38M2 48H26"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        </svg>
+      )}
     </div>
   )
 }

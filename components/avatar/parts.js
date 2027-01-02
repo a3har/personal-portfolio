@@ -460,6 +460,25 @@ export const Head = ({ blinkRef, leftBrowRef, rightBrowRef }) => (
         <path className={styles.flatMouth} d="M568 364Q606 362 646 352" />
         <path className={styles.frown} d="M566 376Q602 342 646 366" />
       </g>
+      {/* Scared: eyes like saucers and a mouth to match. */}
+      <g className={styles.scaredFace}>
+        <path d="M500 218H596V306H500ZM638 218H700V304H638Z" fill="white" />
+        <g {...line} strokeWidth="11" fill="white">
+          <ellipse cx="546" cy="262" rx="36" ry="38" />
+          <ellipse cx="669" cy="260" rx="24" ry="36" />
+        </g>
+        <circle cx="550" cy="264" r="9" fill="black" />
+        <circle cx="672" cy="262" r="8" fill="black" />
+        <ellipse
+          cx="606"
+          cy="362"
+          rx="30"
+          ry="27"
+          stroke="white"
+          strokeWidth="11"
+          fill="black"
+        />
+      </g>
       <g className={styles.glasses}>
         <g className={styles.shades}>
           <path d={LEFT_LENS} fill="black" stroke="white" strokeWidth="14" />
