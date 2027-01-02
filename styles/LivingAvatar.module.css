@@ -210,7 +210,7 @@
 }
 
 .peek[data-stage="looking"] .peeker.peeker.peeker,
-.peek[data-stage="caught"] .peeker.peeker.peeker {
+.peek[data-stage="scared"] .peeker.peeker.peeker {
   transform: none;
 }
 
@@ -227,15 +227,68 @@
   animation: readRight 1.8s linear infinite;
 }
 
-.peek[data-stage="caught"] .leftBrow,
-.peek[data-stage="caught"] .rightBrow {
-  transform: translateY(-30px);
-  transition-duration: 0.1s;
+/* Scared: a jolt, a shiver, and he's gone. */
+.scaredFace {
+  opacity: 0;
 }
 
-/* A quiet little smile, until he's caught and grins. */
-.peek:not([data-stage="caught"]) .closedMouth,
-.peek:not([data-stage="caught"]) .sleepingMouth,
+.avatar[data-scared="true"] .scaredFace,
+.avatar[data-scared="true"] .closedMouth {
+  opacity: 1;
+}
+
+.avatar[data-scared="true"] .openEyes,
+.avatar[data-scared="true"] .sleepingMouth {
+  opacity: 0;
+}
+
+.avatar[data-scared="true"] .leftBrow,
+.avatar[data-scared="true"] .rightBrow {
+  transform: translateY(-34px) rotate(-14deg);
+  transition-duration: 0.08s;
+}
+
+.avatar[data-scared="true"] .rightBrow {
+  transform: translateY(-34px) rotate(14deg);
+}
+
+.avatar[data-scared="true"] .shiver {
+  animation: shiver 0.09s linear infinite alternate;
+}
+
+.peek[data-stage="fleeing"] .peeker {
+  animation: fleeSideways 0.35s ease-in both;
+}
+
+.peek[data-side="bottom"][data-stage="fleeing"] .peeker {
+  animation-name: fleeDown;
+}
+
+.dash {
+  position: absolute;
+  top: 25%;
+  left: 0;
+  width: 50%;
+  height: 50%;
+  color: black;
+  animation: dash 0.45s ease-out both;
+}
+
+:global(.dark) .dash {
+  color: white;
+}
+
+.peek[data-side="bottom"] .dash {
+  top: auto;
+  bottom: 0;
+  left: 25%;
+  transform-origin: center;
+  rotate: -90deg;
+}
+
+/* A quiet little smile. */
+.peek .closedMouth,
+.peek .sleepingMouth,
 .avatar[data-sleepy="true"] .eyelids {
   opacity: 1;
 }
@@ -395,6 +448,46 @@
   }
   97% {
     transform: scaleY(0.1);
+  }
+}
+
+@keyframes shiver {
+  from {
+    transform: translate(-7px, 3px) rotate(-0.6deg);
+  }
+  to {
+    transform: translate(7px, -3px) rotate(0.6deg);
+  }
+}
+
+@keyframes fleeSideways {
+  25% {
+    transform: translateX(8%);
+  }
+  to {
+    transform: translateX(-130%);
+  }
+}
+
+@keyframes fleeDown {
+  25% {
+    transform: translateY(-8%);
+  }
+  to {
+    transform: translateY(130%);
+  }
+}
+
+@keyframes dash {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
   }
 }
 
