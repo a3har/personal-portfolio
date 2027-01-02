@@ -20,17 +20,21 @@ const LOOK_MS = 3600
 const CAUGHT_MS = 450
 const LEAVE_MS = 500
 
-const SIZES = {
-  large: {
-    left: { width: 84, height: 124 },
-    right: { width: 84, height: 124 },
-    bottom: { width: 156, height: 84 },
-  },
-  small: {
-    left: { width: 58, height: 86 },
-    right: { width: 58, height: 86 },
-    bottom: { width: 112, height: 60 },
-  },
+const LARGE = {
+  left: { width: 84, height: 124 },
+  right: { width: 84, height: 124 },
+  bottom: { width: 156, height: 84 },
+}
+const MEDIUM = {
+  left: { width: 58, height: 86 },
+  right: { width: 58, height: 86 },
+  bottom: { width: 112, height: 60 },
+}
+// Fits the gap between two sections on a phone.
+const SMALL = {
+  left: { width: 44, height: 65 },
+  right: { width: 44, height: 65 },
+  bottom: { width: 86, height: 46 },
 }
 
 const isBadMoment = () => {
@@ -78,7 +82,9 @@ export default function AvatarPeek() {
       const spot =
         !isMoving &&
         !isBadMoment() &&
-        findEmptySpot(window.innerWidth < 768 ? SIZES.small : SIZES.large)
+        findEmptySpot(
+          window.innerWidth < 768 ? [MEDIUM, SMALL] : [LARGE, MEDIUM]
+        )
       if (!spot) {
         later(tryToPeek, TRY_AGAIN_MS)
         return
